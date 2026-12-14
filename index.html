@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,7 +110,9 @@ button{font:inherit;cursor:pointer}
 .nav-btn:hover{border-color:var(--accent)}
 #themeBtn{font-size:17px;padding:7px 11px}
 
-/* HERO */
+/* =================================
+   HOME — ORIGINAL DESIGN
+   ================================= */
 
 .hero {
   min-height:calc(100vh - 82px);
@@ -219,7 +222,7 @@ button{font:inherit;cursor:pointer}
   color:var(--accent);
 }
 
-/* PROFILE AND INTERESTS */
+/* PROFILE AND INTERESTS — ORIGINAL */
 
 .hero-visual {
   min-height:520px;
@@ -277,7 +280,7 @@ button{font:inherit;cursor:pointer}
   font-size:13px;
 }
 
-/* INTEREST PANEL */
+/* INTEREST PANEL — ORIGINAL */
 
 .interest-panel {
   width:min(390px,100%);
@@ -368,11 +371,11 @@ button{font:inherit;cursor:pointer}
 
 /* =================================
    GENERAL SECTION
-================================= */
+   ================================= */
 
 .section {
   padding:105px 9%;
-  scroll-margin-top:80px;
+  scroll-margin-top:90px;
 }
 
 .section-heading {
@@ -521,6 +524,7 @@ button{font:inherit;cursor:pointer}
   color:var(--accent);
   background:rgba(56,107,216,.10);
   font-size:20px;
+  flex-shrink:0;
 }
 
 .skill-card h3 {
@@ -553,9 +557,7 @@ button{font:inherit;cursor:pointer}
 
 /* TOOLS */
 
-.tools-area {
-  margin-top:45px;
-}
+.tools-area {margin-top:45px}
 
 .tools-title {
   font-family:'Manrope',sans-serif;
@@ -615,9 +617,7 @@ button{font:inherit;cursor:pointer}
   padding-bottom:35px;
 }
 
-.experience-item:last-child {
-  padding-bottom:0;
-}
+.experience-item:last-child {padding-bottom:0}
 
 .experience-dot {
   position:absolute;
@@ -696,9 +696,7 @@ button{font:inherit;cursor:pointer}
 
 /* PROJECTS */
 
-.projects-section {
-  background:var(--bg);
-}
+.projects-section {background:var(--bg)}
 
 .projects-grid {
   display:grid;
@@ -739,9 +737,7 @@ button{font:inherit;cursor:pointer}
   transform:scale(1.04);
 }
 
-.project-content {
-  padding:25px;
-}
+.project-content {padding:25px}
 
 .project-category {
   color:var(--accent);
@@ -791,9 +787,7 @@ button{font:inherit;cursor:pointer}
   font-weight:800;
 }
 
-.project-link:hover {
-  gap:12px;
-}
+.project-link:hover {gap:12px}
 
 /* CONTACT */
 
@@ -876,9 +870,7 @@ button{font:inherit;cursor:pointer}
   font-size:11px;
 }
 
-.footer strong {
-  color:var(--accent);
-}
+.footer strong {color:var(--accent)}
 
 /* RESPONSIVE */
 
@@ -927,16 +919,12 @@ button{font:inherit;cursor:pointer}
     width:245px;
   }
 
-  .interest-panel {
-    width:min(390px,100%);
-  }
+  .interest-panel {width:min(390px,100%)}
 
   .hero h1{letter-spacing:-2px}
   .scroll-note{display:none}
 
-  .section {
-    padding:75px 7%;
-  }
+  .section {padding:75px 7%}
 
   .about-grid,
   .contact-container {
@@ -945,13 +933,9 @@ button{font:inherit;cursor:pointer}
   }
 
   .skills-grid,
-  .projects-grid {
-    grid-template-columns:1fr;
-  }
+  .projects-grid {grid-template-columns:1fr}
 
-  .project-image {
-    height:220px;
-  }
+  .project-image {height:220px}
 
   .footer {
     padding:22px 7%;
@@ -965,32 +949,13 @@ button{font:inherit;cursor:pointer}
   .nav-btn{font-size:10px}
   .interest-panel{padding:20px}
   .interest-item{font-size:11px}
-
-  .about-cards {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .info-card {
-    padding:17px;
-  }
-
-  .experience-card {
-    padding:20px;
-  }
-
-  .experience-card h3 {
-    font-size:15px;
-  }
-
-  .project-content {
-    padding:20px;
-  }
+  .experience-card{padding:20px}
+  .experience-card h3{font-size:15px}
+  .project-content{padding:20px}
 }
 
 @media(max-width:390px) {
-  .about-cards {
-    grid-template-columns:1fr;
-  }
+  .about-cards {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -998,7 +963,6 @@ button{font:inherit;cursor:pointer}
 <body>
 
 <header class="navbar">
-
   <a href="#home" class="brand">Galih<span>/</span>Portfolio</a>
 
   <nav class="nav-menu">
@@ -1014,12 +978,11 @@ button{font:inherit;cursor:pointer}
     <button class="nav-btn" id="languageBtn" aria-label="Change language">EN / ID</button>
     <button class="nav-btn" id="themeBtn" aria-label="Change theme">☀</button>
   </div>
-
 </header>
 
 <main>
 
-<!-- HOME: ORIGINAL DESIGN -->
+<!-- HOME: KODE ASLI YANG KAMU KIRIM -->
 
 <section class="hero" id="home">
 
@@ -1129,18 +1092,8 @@ button{font:inherit;cursor:pointer}
 <section class="section about-section" id="about">
 
   <div class="section-heading">
-    <div class="section-label"
-         data-en="GET TO KNOW ME"
-         data-id="KENALI SAYA">
-      GET TO KNOW ME
-    </div>
-
-    <h2 class="section-title"
-        data-en="About Me"
-        data-id="Tentang Saya">
-      About Me
-    </h2>
-
+    <div class="section-label" data-en="GET TO KNOW ME" data-id="KENALI SAYA">GET TO KNOW ME</div>
+    <h2 class="section-title" data-en="About Me" data-id="Tentang Saya">About Me</h2>
     <p class="section-description"
        data-en="A brief introduction to my background, academic journey, and professional interests."
        data-id="Sekilas mengenai latar belakang, perjalanan akademik, dan bidang profesional yang saya minati.">
@@ -1149,9 +1102,7 @@ button{font:inherit;cursor:pointer}
   </div>
 
   <div class="about-grid">
-
     <div class="about-text">
-
       <p
         data-en="I am a Telecommunication Engineering graduate from Telkom University with a GPA of 3.82. Throughout my academic journey, I developed an interest in technology, communication systems, and digital innovation."
         data-id="Saya merupakan lulusan S1 Teknik Telekomunikasi dari Telkom University dengan IPK 3,82. Selama menjalani perkuliahan, saya mengembangkan ketertarikan pada teknologi, sistem komunikasi, dan inovasi digital.">
@@ -1169,17 +1120,14 @@ button{font:inherit;cursor:pointer}
         data-id="Saya senang mempelajari hal baru, beradaptasi dengan lingkungan berbeda, serta mengerjakan proyek yang menggabungkan teknologi dan kreativitas. Saya terbuka terhadap peluang di berbagai bidang untuk berkontribusi dan terus berkembang secara profesional.">
         I enjoy learning new things, adapting to different environments, and working on projects that combine technology and creativity. I am open to opportunities across different fields where I can contribute and continue growing professionally.
       </p>
-
     </div>
 
     <div class="about-cards">
-
       <div class="info-card">
         <div class="info-card-icon">🎓</div>
         <h3 data-en="Education" data-id="Pendidikan">Education</h3>
-        <p
-          data-en="Bachelor of Telecommunication Engineering — Telkom University"
-          data-id="S1 Teknik Telekomunikasi — Telkom University">
+        <p data-en="Bachelor of Telecommunication Engineering — Telkom University"
+           data-id="S1 Teknik Telekomunikasi — Telkom University">
           Bachelor of Telecommunication Engineering — Telkom University
         </p>
       </div>
@@ -1187,9 +1135,8 @@ button{font:inherit;cursor:pointer}
       <div class="info-card">
         <div class="info-card-icon">🏅</div>
         <h3 data-en="Achievement" data-id="Pencapaian">Achievement</h3>
-        <p
-          data-en="Cum Laude Graduate with a GPA of 3.82"
-          data-id="Lulus dengan predikat Cum Laude dan IPK 3,82">
+        <p data-en="Cum Laude Graduate with a GPA of 3.82"
+           data-id="Lulus dengan predikat Cum Laude dan IPK 3,82">
           Cum Laude Graduate with a GPA of 3.82
         </p>
       </div>
@@ -1197,9 +1144,8 @@ button{font:inherit;cursor:pointer}
       <div class="info-card">
         <div class="info-card-icon">📄</div>
         <h3 data-en="Publication" data-id="Publikasi">Publication</h3>
-        <p
-          data-en="IEEE Conference Publication — FORTEI-ICEE 2026"
-          data-id="Publikasi Konferensi IEEE — FORTEI-ICEE 2026">
+        <p data-en="IEEE Conference Publication — FORTEI-ICEE 2026"
+           data-id="Publikasi Konferensi IEEE — FORTEI-ICEE 2026">
           IEEE Conference Publication — FORTEI-ICEE 2026
         </p>
       </div>
@@ -1207,9 +1153,8 @@ button{font:inherit;cursor:pointer}
       <div class="info-card">
         <div class="info-card-icon">💡</div>
         <h3 data-en="Interests" data-id="Minat">Interests</h3>
-        <p
-          data-en="Technology, IoT, networking, UI/UX, and digital creativity"
-          data-id="Teknologi, IoT, jaringan, UI/UX, dan kreativitas digital">
+        <p data-en="Technology, IoT, networking, UI/UX, and digital creativity"
+           data-id="Teknologi, IoT, jaringan, UI/UX, dan kreativitas digital">
           Technology, IoT, networking, UI/UX, and digital creativity
         </p>
       </div>
@@ -1221,9 +1166,7 @@ button{font:inherit;cursor:pointer}
           Bachelor's Degree GPA — Telkom University
         </span>
       </div>
-
     </div>
-
   </div>
 </section>
 
@@ -1232,18 +1175,8 @@ button{font:inherit;cursor:pointer}
 <section class="section" id="skills">
 
   <div class="section-heading">
-    <div class="section-label"
-         data-en="WHAT I CAN DO"
-         data-id="KEMAMPUAN SAYA">
-      WHAT I CAN DO
-    </div>
-
-    <h2 class="section-title"
-        data-en="Skills & Expertise"
-        data-id="Keahlian & Kompetensi">
-      Skills & Expertise
-    </h2>
-
+    <div class="section-label" data-en="WHAT I CAN DO" data-id="KEMAMPUAN SAYA">WHAT I CAN DO</div>
+    <h2 class="section-title" data-en="Skills & Expertise" data-id="Keahlian & Kompetensi">Skills & Expertise</h2>
     <p class="section-description"
        data-en="A combination of technical knowledge, digital skills, and creative capabilities developed through academic projects and professional experiences."
        data-id="Kombinasi pengetahuan teknis, keterampilan digital, dan kemampuan kreatif yang dikembangkan melalui proyek akademik serta pengalaman profesional.">
@@ -1256,109 +1189,63 @@ button{font:inherit;cursor:pointer}
     <div class="skill-card">
       <div class="skill-card-top">
         <div class="skill-icon">⌁</div>
-        <h3 data-en="Telecommunication & Networking"
-            data-id="Telekomunikasi & Jaringan">
-          Telecommunication & Networking
-        </h3>
+        <h3 data-en="Telecommunication & Networking" data-id="Telekomunikasi & Jaringan">Telecommunication & Networking</h3>
       </div>
-
-      <p
-        data-en="Knowledge of communication systems, network infrastructure, fiber optic fundamentals, and network troubleshooting."
-        data-id="Memahami sistem komunikasi, infrastruktur jaringan, dasar-dasar fiber optik, dan troubleshooting jaringan.">
+      <p data-en="Knowledge of communication systems, network infrastructure, fiber optic fundamentals, and network troubleshooting."
+         data-id="Memahami sistem komunikasi, infrastruktur jaringan, dasar-dasar fiber optik, dan troubleshooting jaringan.">
         Knowledge of communication systems, network infrastructure, fiber optic fundamentals, and network troubleshooting.
       </p>
-
       <div class="skill-tags">
-        <span>Fiber Optic</span>
-        <span>Computer Networks</span>
-        <span>Network Troubleshooting</span>
-        <span>RF Fundamentals</span>
-        <span>Telecommunication Systems</span>
+        <span>Fiber Optic</span><span>Computer Networks</span><span>Network Troubleshooting</span><span>RF Fundamentals</span><span>Telecommunication Systems</span>
       </div>
     </div>
 
     <div class="skill-card">
       <div class="skill-card-top">
         <div class="skill-icon">⌘</div>
-        <h3 data-en="IoT & Embedded Systems"
-            data-id="IoT & Sistem Embedded">
-          IoT & Embedded Systems
-        </h3>
+        <h3 data-en="IoT & Embedded Systems" data-id="IoT & Sistem Embedded">IoT & Embedded Systems</h3>
       </div>
-
-      <p
-        data-en="Experience developing an IoT-based system involving microcontrollers, sensors, actuators, and cloud database integration."
-        data-id="Berpengalaman mengembangkan sistem berbasis IoT yang melibatkan mikrokontroler, sensor, aktuator, dan integrasi database cloud.">
+      <p data-en="Experience developing an IoT-based system involving microcontrollers, sensors, actuators, and cloud database integration."
+         data-id="Berpengalaman mengembangkan sistem berbasis IoT yang melibatkan mikrokontroler, sensor, aktuator, dan integrasi database cloud.">
         Experience developing an IoT-based system involving microcontrollers, sensors, actuators, and cloud database integration.
       </p>
-
       <div class="skill-tags">
-        <span>ESP32</span>
-        <span>Arduino</span>
-        <span>Firebase</span>
-        <span>QR Code</span>
-        <span>Ultrasonic Sensor</span>
-        <span>Stepper Motor</span>
+        <span>ESP32</span><span>Arduino</span><span>Firebase</span><span>QR Code</span><span>Ultrasonic Sensor</span><span>Stepper Motor</span>
       </div>
     </div>
 
     <div class="skill-card">
       <div class="skill-card-top">
         <div class="skill-icon">◈</div>
-        <h3 data-en="Software Development & UI/UX"
-            data-id="Pengembangan Software & UI/UX">
-          Software Development & UI/UX
-        </h3>
+        <h3 data-en="Software Development & UI/UX" data-id="Pengembangan Software & UI/UX">Software Development & UI/UX</h3>
       </div>
-
-      <p
-        data-en="Developing Android application interfaces, designing user flows, and integrating application features with database services."
-        data-id="Mengembangkan antarmuka aplikasi Android, merancang alur pengguna, serta mengintegrasikan fitur aplikasi dengan layanan database.">
+      <p data-en="Developing Android application interfaces, designing user flows, and integrating application features with database services."
+         data-id="Mengembangkan antarmuka aplikasi Android, merancang alur pengguna, serta mengintegrasikan fitur aplikasi dengan layanan database.">
         Developing Android application interfaces, designing user flows, and integrating application features with database services.
       </p>
-
       <div class="skill-tags">
-        <span>Android Studio</span>
-        <span>Java</span>
-        <span>Firebase Realtime Database</span>
-        <span>UI/UX Design</span>
-        <span>Figma</span>
+        <span>Android Studio</span><span>Java</span><span>Firebase Realtime Database</span><span>UI/UX Design</span><span>Figma</span>
       </div>
     </div>
 
     <div class="skill-card">
       <div class="skill-card-top">
         <div class="skill-icon">✦</div>
-        <h3 data-en="Digital Marketing & Creative"
-            data-id="Digital Marketing & Kreatif">
-          Digital Marketing & Creative
-        </h3>
+        <h3 data-en="Digital Marketing & Creative" data-id="Digital Marketing & Kreatif">Digital Marketing & Creative</h3>
       </div>
-
-      <p
-        data-en="Experience in social media management, content planning, promotional design, website management, and digital communication."
-        data-id="Berpengalaman dalam pengelolaan media sosial, perencanaan konten, desain promosi, pengelolaan website, dan komunikasi digital.">
+      <p data-en="Experience in social media management, content planning, promotional design, website management, and digital communication."
+         data-id="Berpengalaman dalam pengelolaan media sosial, perencanaan konten, desain promosi, pengelolaan website, dan komunikasi digital.">
         Experience in social media management, content planning, promotional design, website management, and digital communication.
       </p>
-
       <div class="skill-tags">
-        <span>Social Media</span>
-        <span>Content Planning</span>
-        <span>Canva</span>
-        <span>WordPress</span>
-        <span>Photo & Video Content</span>
+        <span>Social Media</span><span>Content Planning</span><span>Canva</span><span>WordPress</span><span>Photo & Video Content</span>
       </div>
     </div>
 
   </div>
 
   <div class="tools-area">
-    <h3 class="tools-title"
-        data-en="Tools & Technologies"
-        data-id="Tools & Teknologi">
-      Tools & Technologies
-    </h3>
-
+    <h3 class="tools-title" data-en="Tools & Technologies" data-id="Tools & Teknologi">Tools & Technologies</h3>
     <div class="tools-list">
       <span class="tool-item">Android Studio</span>
       <span class="tool-item">Arduino IDE</span>
@@ -1374,7 +1261,6 @@ button{font:inherit;cursor:pointer}
       <span class="tool-item">Firebase</span>
     </div>
   </div>
-
 </section>
 
 <!-- EXPERIENCE -->
@@ -1382,18 +1268,8 @@ button{font:inherit;cursor:pointer}
 <section class="section experience-section" id="experience">
 
   <div class="section-heading">
-    <div class="section-label"
-         data-en="MY JOURNEY"
-         data-id="PERJALANAN SAYA">
-      MY JOURNEY
-    </div>
-
-    <h2 class="section-title"
-        data-en="Experience"
-        data-id="Pengalaman">
-      Experience
-    </h2>
-
+    <div class="section-label" data-en="MY JOURNEY" data-id="PERJALANAN SAYA">MY JOURNEY</div>
+    <h2 class="section-title" data-en="Experience" data-id="Pengalaman">Experience</h2>
     <p class="section-description"
        data-en="Professional, organizational, and academic experiences that have shaped my skills and perspective."
        data-id="Pengalaman profesional, organisasi, dan akademik yang membentuk kemampuan serta perspektif saya.">
@@ -1403,304 +1279,148 @@ button{font:inherit;cursor:pointer}
 
   <div class="experience-list">
 
-    <!-- ASMI -->
-
     <div class="experience-item">
       <div class="experience-dot"></div>
-
       <div class="experience-card">
-
         <div class="experience-meta">
           <span class="experience-date">AUG 2026 – NOV 2026</span>
-          <span class="experience-type"
-                data-en="Professional Experience"
-                data-id="Pengalaman Kerja">
-            Professional Experience
-          </span>
+          <span class="experience-type" data-en="Professional Experience" data-id="Pengalaman Kerja">Professional Experience</span>
         </div>
-
-        <h3 data-en="Digital Marketing"
-            data-id="Digital Marketing">
-          Digital Marketing
-        </h3>
-
-        <div class="experience-company">
-          PT Anugrah Sukses Metal Indonesia (ASMI)
-        </div>
-
+        <h3>Digital Marketing</h3>
+        <div class="experience-company">PT Anugrah Sukses Metal Indonesia (ASMI)</div>
         <ul>
-          <li
-            data-en="Managed company social media accounts and supported the development of digital marketing activities."
-            data-id="Mengelola akun media sosial perusahaan dan mendukung pengembangan aktivitas digital marketing.">
+          <li data-en="Managed company social media accounts and supported the development of digital marketing activities."
+              data-id="Mengelola akun media sosial perusahaan dan mendukung pengembangan aktivitas digital marketing.">
             Managed company social media accounts and supported the development of digital marketing activities.
           </li>
-
-          <li
-            data-en="Managed and updated the company website using WordPress."
-            data-id="Mengelola dan memperbarui website perusahaan menggunakan WordPress.">
+          <li data-en="Managed and updated the company website using WordPress."
+              data-id="Mengelola dan memperbarui website perusahaan menggunakan WordPress.">
             Managed and updated the company website using WordPress.
           </li>
-
-          <li
-            data-en="Created promotional posters, visual designs, and product photo and video content."
-            data-id="Membuat poster promosi, desain visual, serta konten foto dan video produk.">
+          <li data-en="Created promotional posters, visual designs, and product photo and video content."
+              data-id="Membuat poster promosi, desain visual, serta konten foto dan video produk.">
             Created promotional posters, visual designs, and product photo and video content.
           </li>
-
-          <li
-            data-en="Handled marketing communication and supported various promotional requirements."
-            data-id="Menangani komunikasi pemasaran dan mendukung berbagai kebutuhan promosi.">
+          <li data-en="Handled marketing communication and supported various promotional requirements."
+              data-id="Menangani komunikasi pemasaran dan mendukung berbagai kebutuhan promosi.">
             Handled marketing communication and supported various promotional requirements.
           </li>
         </ul>
-
       </div>
     </div>
 
-    <!-- PLN ICON PLUS -->
-
     <div class="experience-item">
       <div class="experience-dot"></div>
-
       <div class="experience-card">
-
         <div class="experience-meta">
           <span class="experience-date">JUL 2025 – AUG 2025</span>
-          <span class="experience-type"
-                data-en="Internship"
-                data-id="Magang">
-            Internship
-          </span>
+          <span class="experience-type" data-en="Internship" data-id="Magang">Internship</span>
         </div>
-
-        <h3 data-en="Telecommunication Internship"
-            data-id="Magang Telekomunikasi">
-          Telecommunication Internship
-        </h3>
-
-        <div class="experience-company">
-          PT PLN Icon Plus – SBU Regional Jakarta & Banten
-        </div>
-
+        <h3 data-en="Telecommunication Internship" data-id="Magang Telekomunikasi">Telecommunication Internship</h3>
+        <div class="experience-company">PT PLN Icon Plus – SBU Regional Jakarta & Banten</div>
         <ul>
-          <li
-            data-en="Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects."
-            data-id="Mengelola izin kerja harian melalui sistem Inspekta dan mendigitalisasi laporan Preventive Maintenance untuk proyek regional.">
+          <li data-en="Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects."
+              data-id="Mengelola izin kerja harian melalui sistem Inspekta dan mendigitalisasi laporan Preventive Maintenance untuk proyek regional.">
             Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects.
           </li>
-
-          <li
-            data-en="Assisted fiber optic splicing and Joint Box configuration with the UGC team during network recovery activities in Pamulang–Jombang."
-            data-id="Membantu penyambungan (splicing) serat optik dan konfigurasi Joint Box bersama tim UGC saat pemulihan jaringan di Pamulang–Jombang.">
+          <li data-en="Assisted fiber optic splicing and Joint Box configuration with the UGC team during network recovery activities in Pamulang–Jombang."
+              data-id="Membantu penyambungan (splicing) serat optik dan konfigurasi Joint Box bersama tim UGC saat pemulihan jaringan di Pamulang–Jombang.">
             Assisted fiber optic splicing and Joint Box configuration with the UGC team during network recovery activities in Pamulang–Jombang.
           </li>
-
-          <li
-            data-en="Installed Fiber Access Terminal (FAT) 1:8 for customer access expansion and documented ADSS cable anomalies during field patrols."
-            data-id="Memasang Fiber Access Terminal (FAT) 1:8 untuk perluasan akses pelanggan dan mendokumentasikan anomali kabel ADSS saat patroli lapangan.">
+          <li data-en="Installed Fiber Access Terminal (FAT) 1:8 for customer access expansion and documented ADSS cable anomalies during field patrols."
+              data-id="Memasang Fiber Access Terminal (FAT) 1:8 untuk perluasan akses pelanggan dan mendokumentasikan anomali kabel ADSS saat patroli lapangan.">
             Installed Fiber Access Terminal (FAT) 1:8 for customer access expansion and documented ADSS cable anomalies during field patrols.
           </li>
         </ul>
-
       </div>
     </div>
 
-    <!-- MARKETING YOUTUBE -->
-
     <div class="experience-item">
       <div class="experience-dot"></div>
-
       <div class="experience-card">
-
         <div class="experience-meta">
           <span class="experience-date">JAN 2023 – DEC 2023</span>
-          <span class="experience-type"
-                data-en="Organizational Experience"
-                data-id="Pengalaman Organisasi">
-            Organizational Experience
-          </span>
+          <span class="experience-type" data-en="Organizational Experience" data-id="Pengalaman Organisasi">Organizational Experience</span>
         </div>
-
         <h3>Marketing – YouTube FGD</h3>
-
-        <div class="experience-company">
-          Telkom University
-        </div>
-
+        <div class="experience-company">Telkom University</div>
         <ul>
-          <li
-            data-en="Facilitated brainstorming discussions and content planning with talents."
-            data-id="Memfasilitasi diskusi brainstorming dan perencanaan konten bersama talent.">
+          <li data-en="Facilitated brainstorming discussions and content planning with talents."
+              data-id="Memfasilitasi diskusi brainstorming dan perencanaan konten bersama talent.">
             Facilitated brainstorming discussions and content planning with talents.
           </li>
-
-          <li
-            data-en="Developed content plans and calendars based on trends and audience preferences."
-            data-id="Menyusun rencana dan kalender konten berdasarkan tren dan preferensi audiens.">
+          <li data-en="Developed content plans and calendars based on trends and audience preferences."
+              data-id="Menyusun rencana dan kalender konten berdasarkan tren dan preferensi audiens.">
             Developed content plans and calendars based on trends and audience preferences.
           </li>
         </ul>
-
       </div>
     </div>
 
-    <!-- MARKETING INSTAGRAM LIVE -->
-
     <div class="experience-item">
       <div class="experience-dot"></div>
-
       <div class="experience-card">
-
         <div class="experience-meta">
           <span class="experience-date">JAN 2024 – DEC 2024</span>
-          <span class="experience-type"
-                data-en="Organizational Experience"
-                data-id="Pengalaman Organisasi">
-            Organizational Experience
-          </span>
+          <span class="experience-type" data-en="Organizational Experience" data-id="Pengalaman Organisasi">Organizational Experience</span>
         </div>
-
         <h3>Marketing – Instagram Live FGD</h3>
-
-        <div class="experience-company">
-          Telkom University
-        </div>
-
+        <div class="experience-company">Telkom University</div>
         <ul>
-          <li
-            data-en="Planned live session calendars, topics, scripts, and interview questions."
-            data-id="Merencanakan kalender sesi live, topik, naskah, dan pertanyaan wawancara.">
+          <li data-en="Planned live session calendars, topics, scripts, and interview questions."
+              data-id="Merencanakan kalender sesi live, topik, naskah, dan pertanyaan wawancara.">
             Planned live session calendars, topics, scripts, and interview questions.
           </li>
-
-          <li
-            data-en="Coordinated speakers and supported production activities through the live session."
-            data-id="Mengoordinasikan narasumber serta mendukung produksi hingga pelaksanaan.">
+          <li data-en="Coordinated speakers and supported production activities through the live session."
+              data-id="Mengoordinasikan narasumber serta mendukung produksi hingga pelaksanaan.">
             Coordinated speakers and supported production activities through the live session.
           </li>
         </ul>
-
       </div>
     </div>
 
-    <!-- MARKETING TREASURER -->
-
     <div class="experience-item">
       <div class="experience-dot"></div>
-
       <div class="experience-card">
-
         <div class="experience-meta">
           <span class="experience-date">JAN 2025 – DEC 2025</span>
-          <span class="experience-type"
-                data-en="Organizational Experience"
-                data-id="Pengalaman Organisasi">
-            Organizational Experience
-          </span>
+          <span class="experience-type" data-en="Organizational Experience" data-id="Pengalaman Organisasi">Organizational Experience</span>
         </div>
-
-        <h3 data-en="Treasurer – Marketing"
-            data-id="Bendahara – Marketing">
-          Treasurer – Marketing
-        </h3>
-
-        <div class="experience-company">
-          Telkom University
-        </div>
-
+        <h3 data-en="Treasurer – Marketing" data-id="Bendahara – Marketing">Treasurer – Marketing</h3>
+        <div class="experience-company">Telkom University</div>
         <ul>
-          <li
-            data-en="Managed operational income and expenses, financial reporting, and financial administration."
-            data-id="Mengelola pemasukan dan pengeluaran operasional, pelaporan keuangan, serta administrasi keuangan.">
+          <li data-en="Managed operational income and expenses, financial reporting, and financial administration."
+              data-id="Mengelola pemasukan dan pengeluaran operasional, pelaporan keuangan, serta administrasi keuangan.">
             Managed operational income and expenses, financial reporting, and financial administration.
           </li>
-
-          <li
-            data-en="Handled talent honorarium administration for promotional activities."
-            data-id="Mengelola administrasi honorarium talent untuk kegiatan promosi.">
+          <li data-en="Handled talent honorarium administration for promotional activities."
+              data-id="Mengelola administrasi honorarium talent untuk kegiatan promosi.">
             Handled talent honorarium administration for promotional activities.
           </li>
         </ul>
-
       </div>
     </div>
 
-    <!-- LAB ASSISTANT -->
-
     <div class="experience-item">
       <div class="experience-dot"></div>
-
       <div class="experience-card">
-
         <div class="experience-meta">
-          <span class="experience-date"
-                data-en="ACADEMIC EXPERIENCE"
-                data-id="PENGALAMAN AKADEMIK">
-            ACADEMIC EXPERIENCE
-          </span>
-          <span class="experience-type"
-                data-en="Teaching & Laboratory"
-                data-id="Asisten Laboratorium & Praktikum">
-            Teaching & Laboratory
-          </span>
+          <span class="experience-date" data-en="ACADEMIC EXPERIENCE" data-id="PENGALAMAN AKADEMIK">ACADEMIC EXPERIENCE</span>
+          <span class="experience-type" data-en="Teaching & Laboratory" data-id="Asisten Laboratorium & Praktikum">Teaching & Laboratory</span>
         </div>
-
-        <h3 data-en="Laboratory & Teaching Assistant"
-            data-id="Asisten Laboratorium & Praktikum">
-          Laboratory & Teaching Assistant
-        </h3>
-
-        <div class="experience-company">
-          Telkom University
-        </div>
-
+        <h3 data-en="Laboratory & Teaching Assistant" data-id="Asisten Laboratorium & Praktikum">Laboratory & Teaching Assistant</h3>
+        <div class="experience-company">Telkom University</div>
         <ul>
-          <li data-en="Basic Physics Laboratory"
-              data-id="Asisten Laboratorium Fisika Dasar">
-            Basic Physics Laboratory
-          </li>
-
-          <li data-en="Algorithms and Programming"
-              data-id="Asisten Praktikum Algoritma dan Pemrograman">
-            Algorithms and Programming
-          </li>
-
-          <li data-en="Data Security and Blockchain"
-              data-id="Asisten Praktikum Keamanan Data dan Blockchain">
-            Data Security and Blockchain
-          </li>
-
-          <li data-en="Communication Systems"
-              data-id="Asisten Praktikum Sistem Komunikasi">
-            Communication Systems
-          </li>
-
-          <li data-en="Network and Traffic"
-              data-id="Asisten Praktikum Jaringan dan Trafik">
-            Network and Traffic
-          </li>
-
-          <li data-en="Electronics"
-              data-id="Asisten Praktikum Elektronika">
-            Electronics
-          </li>
-
-          <li data-en="Computer Networks and Data Communication"
-              data-id="Asisten Praktikum Jaringan Komputer dan Komunikasi Data">
-            Computer Networks and Data Communication
-          </li>
-
-          <li data-en="Radio Frequency Electronics"
-              data-id="Asisten Praktikum Elektronika Frekuensi Radio">
-            Radio Frequency Electronics
-          </li>
-
-          <li data-en="Antenna Technology"
-              data-id="Asisten Praktikum Teknologi Antena">
-            Antenna Technology
-          </li>
+          <li data-en="Basic Physics Laboratory" data-id="Asisten Laboratorium Fisika Dasar">Basic Physics Laboratory</li>
+          <li data-en="Algorithms and Programming" data-id="Asisten Praktikum Algoritma dan Pemrograman">Algorithms and Programming</li>
+          <li data-en="Data Security and Blockchain" data-id="Asisten Praktikum Keamanan Data dan Blockchain">Data Security and Blockchain</li>
+          <li data-en="Communication Systems" data-id="Asisten Praktikum Sistem Komunikasi">Communication Systems</li>
+          <li data-en="Network and Traffic" data-id="Asisten Praktikum Jaringan dan Trafik">Network and Traffic</li>
+          <li data-en="Electronics" data-id="Asisten Praktikum Elektronika">Electronics</li>
+          <li data-en="Computer Networks and Data Communication" data-id="Asisten Praktikum Jaringan Komputer dan Komunikasi Data">Computer Networks and Data Communication</li>
+          <li data-en="Radio Frequency Electronics" data-id="Asisten Praktikum Elektronika Frekuensi Radio">Radio Frequency Electronics</li>
+          <li data-en="Antenna Technology" data-id="Asisten Praktikum Teknologi Antena">Antenna Technology</li>
         </ul>
-
       </div>
     </div>
 
@@ -1712,18 +1432,8 @@ button{font:inherit;cursor:pointer}
 <section class="section projects-section" id="projects">
 
   <div class="section-heading">
-    <div class="section-label"
-         data-en="SELECTED WORK"
-         data-id="KARYA PILIHAN">
-      SELECTED WORK
-    </div>
-
-    <h2 class="section-title"
-        data-en="Projects & Portfolio"
-        data-id="Proyek & Portofolio">
-      Projects & Portfolio
-    </h2>
-
+    <div class="section-label" data-en="SELECTED WORK" data-id="KARYA PILIHAN">SELECTED WORK</div>
+    <h2 class="section-title" data-en="Projects & Portfolio" data-id="Proyek & Portofolio">Projects & Portfolio</h2>
     <p class="section-description"
        data-en="A selection of academic projects, professional experiences, publications, and creative work."
        data-id="Pilihan proyek akademik, pengalaman profesional, publikasi, dan karya kreatif.">
@@ -1733,192 +1443,77 @@ button{font:inherit;cursor:pointer}
 
   <div class="projects-grid">
 
-    <!-- SMART PARKING -->
-
     <article class="project-card">
-
       <div class="project-image">
-        <img src="smart-parking.jpeg"
-             alt="Smart Rotary Parking IoT Project"
-             loading="lazy">
+        <img src="smart-parking.jpeg" alt="Smart Rotary Parking IoT Project" loading="lazy">
       </div>
-
       <div class="project-content">
-
-        <div class="project-category"
-             data-en="IoT & Android Application"
-             data-id="Aplikasi IoT & Android">
-          IoT & Android Application
-        </div>
-
-        <h3 data-en="Smart Rotary Parking Based on IoT and Android"
-            data-id="Smart Rotary Parking Berbasis IoT dan Android">
-          Smart Rotary Parking Based on IoT and Android
-        </h3>
-
-        <p
-          data-en="Developed an IoT-based rotary parking prototype integrated with an Android application and Firebase Realtime Database. The system uses QR code access, ESP32, ultrasonic sensors, and a rotary parking mechanism."
-          data-id="Mengembangkan prototipe rotary parking berbasis IoT yang terintegrasi dengan aplikasi Android dan Firebase Realtime Database. Sistem menggunakan akses QR Code, ESP32, sensor ultrasonik, dan mekanisme parkir rotary.">
+        <div class="project-category" data-en="IoT & Android Application" data-id="Aplikasi IoT & Android">IoT & Android Application</div>
+        <h3 data-en="Smart Rotary Parking Based on IoT and Android" data-id="Smart Rotary Parking Berbasis IoT dan Android">Smart Rotary Parking Based on IoT and Android</h3>
+        <p data-en="Developed an IoT-based rotary parking prototype integrated with an Android application and Firebase Realtime Database. The system uses QR code access, ESP32, ultrasonic sensors, and a rotary parking mechanism."
+           data-id="Mengembangkan prototipe rotary parking berbasis IoT yang terintegrasi dengan aplikasi Android dan Firebase Realtime Database. Sistem menggunakan akses QR Code, ESP32, sensor ultrasonik, dan mekanisme parkir rotary.">
           Developed an IoT-based rotary parking prototype integrated with an Android application and Firebase Realtime Database. The system uses QR code access, ESP32, ultrasonic sensors, and a rotary parking mechanism.
         </p>
-
         <div class="project-tags">
-          <span>Android Studio</span>
-          <span>Firebase</span>
-          <span>ESP32</span>
-          <span>QR Code</span>
-          <span>IoT</span>
+          <span>Android Studio</span><span>Firebase</span><span>ESP32</span><span>QR Code</span><span>IoT</span>
         </div>
-
-        <a href="https://github.com/galihpermatakesuma-jpg"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link"
-           data-en="View Related Work ↗"
-           data-id="Lihat Karya Terkait ↗">
-          View Related Work ↗
-        </a>
-
+        <a href="https://github.com/galihpermatakesuma-jpg" target="_blank" rel="noopener noreferrer" class="project-link"
+           data-en="View GitHub Profile ↗" data-id="Lihat Profil GitHub ↗">View GitHub Profile ↗</a>
       </div>
     </article>
 
-    <!-- IEEE PUBLICATION -->
-
     <article class="project-card">
-
       <div class="project-image">
-        <img src="ieee-paper.png"
-             alt="IEEE Conference Publication"
-             loading="lazy">
+        <img src="ieee-paper.png" alt="IEEE Conference Publication" loading="lazy">
       </div>
-
       <div class="project-content">
-
-        <div class="project-category"
-             data-en="Research & Publication"
-             data-id="Penelitian & Publikasi">
-          Research & Publication
-        </div>
-
-        <h3 data-en="IEEE Conference Publication"
-            data-id="Publikasi Konferensi IEEE">
-          IEEE Conference Publication
-        </h3>
-
-        <p
-          data-en="Published conference paper titled Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code at FORTEI-ICEE 2026."
-          data-id="Publikasi paper konferensi berjudul Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code pada FORTEI-ICEE 2026.">
+        <div class="project-category" data-en="Research & Publication" data-id="Penelitian & Publikasi">Research & Publication</div>
+        <h3 data-en="IEEE Conference Publication" data-id="Publikasi Konferensi IEEE">IEEE Conference Publication</h3>
+        <p data-en="Published conference paper titled Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code at FORTEI-ICEE 2026."
+           data-id="Publikasi paper konferensi berjudul Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code pada FORTEI-ICEE 2026.">
           Published conference paper titled Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code at FORTEI-ICEE 2026.
         </p>
-
         <div class="project-tags">
-          <span>IEEE</span>
-          <span>Research</span>
-          <span>Android</span>
-          <span>Firebase</span>
+          <span>IEEE</span><span>Research</span><span>Android</span><span>Firebase</span>
         </div>
-
-        <a href="https://ieeexplore.ieee.org/document/11792184"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link"
-           data-en="View IEEE Publication ↗"
-           data-id="Lihat Publikasi IEEE ↗">
-          View IEEE Publication ↗
-        </a>
-
+        <a href="https://ieeexplore.ieee.org/document/11792184" target="_blank" rel="noopener noreferrer" class="project-link"
+           data-en="View IEEE Publication ↗" data-id="Lihat Publikasi IEEE ↗">View IEEE Publication ↗</a>
       </div>
     </article>
 
-    <!-- PLN INTERNSHIP -->
-
     <article class="project-card">
-
       <div class="project-image">
-        <img src="pln-internship.jpeg"
-             alt="PT PLN Icon Plus Internship"
-             loading="lazy">
+        <img src="pln-internship.jpeg" alt="PT PLN Icon Plus Internship" loading="lazy">
       </div>
-
       <div class="project-content">
-
-        <div class="project-category"
-             data-en="Professional Experience"
-             data-id="Pengalaman Profesional">
-          Professional Experience
-        </div>
-
-        <h3 data-en="PT PLN Icon Plus Internship"
-            data-id="Magang PT PLN Icon Plus">
-          PT PLN Icon Plus Internship
-        </h3>
-
-        <p
-          data-en="Telecommunication internship experience involving fiber optic activities, network maintenance documentation, work permit administration, and field network inspection."
-          data-id="Pengalaman magang telekomunikasi yang mencakup kegiatan fiber optik, dokumentasi pemeliharaan jaringan, administrasi izin kerja, dan pemeriksaan jaringan di lapangan.">
+        <div class="project-category" data-en="Professional Experience" data-id="Pengalaman Profesional">Professional Experience</div>
+        <h3 data-en="PT PLN Icon Plus Internship" data-id="Magang PT PLN Icon Plus">PT PLN Icon Plus Internship</h3>
+        <p data-en="Telecommunication internship experience involving fiber optic activities, network maintenance documentation, work permit administration, and field network inspection."
+           data-id="Pengalaman magang telekomunikasi yang mencakup kegiatan fiber optik, dokumentasi pemeliharaan jaringan, administrasi izin kerja, dan pemeriksaan jaringan di lapangan.">
           Telecommunication internship experience involving fiber optic activities, network maintenance documentation, work permit administration, and field network inspection.
         </p>
-
         <div class="project-tags">
-          <span>Fiber Optic</span>
-          <span>Network</span>
-          <span>Inspekta</span>
-          <span>Field Work</span>
+          <span>Fiber Optic</span><span>Network</span><span>Inspekta</span><span>Field Work</span>
         </div>
-
-        <a href="#experience"
-           class="project-link"
-           data-en="View Experience ↗"
-           data-id="Lihat Pengalaman ↗">
-          View Experience ↗
-        </a>
-
+        <a href="#experience" class="project-link" data-en="View Experience ↗" data-id="Lihat Pengalaman ↗">View Experience ↗</a>
       </div>
     </article>
 
-    <!-- CREATIVE WORK -->
-
     <article class="project-card">
-
       <div class="project-image">
-        <img src="creative-work.png"
-             alt="Digital Marketing and Creative Work"
-             loading="lazy">
+        <img src="creative-work.png" alt="Digital Marketing and Creative Work" loading="lazy">
       </div>
-
       <div class="project-content">
-
-        <div class="project-category"
-             data-en="Digital Marketing & Creative"
-             data-id="Digital Marketing & Kreatif">
-          Digital Marketing & Creative
-        </div>
-
-        <h3 data-en="Digital Marketing & Creative Content"
-            data-id="Digital Marketing & Konten Kreatif">
-          Digital Marketing & Creative Content
-        </h3>
-
-        <p
-          data-en="A collection of creative work including promotional designs, social media content, visual materials, and digital marketing activities."
-          data-id="Kumpulan karya kreatif yang mencakup desain promosi, konten media sosial, materi visual, dan aktivitas digital marketing.">
+        <div class="project-category" data-en="Digital Marketing & Creative" data-id="Digital Marketing & Kreatif">Digital Marketing & Creative</div>
+        <h3 data-en="Digital Marketing & Creative Content" data-id="Digital Marketing & Konten Kreatif">Digital Marketing & Creative Content</h3>
+        <p data-en="A collection of creative work including promotional designs, social media content, visual materials, and digital marketing activities."
+           data-id="Kumpulan karya kreatif yang mencakup desain promosi, konten media sosial, materi visual, dan aktivitas digital marketing.">
           A collection of creative work including promotional designs, social media content, visual materials, and digital marketing activities.
         </p>
-
         <div class="project-tags">
-          <span>Canva</span>
-          <span>Social Media</span>
-          <span>Content Creation</span>
-          <span>WordPress</span>
+          <span>Canva</span><span>Social Media</span><span>Content Creation</span><span>WordPress</span>
         </div>
-
-        <a href="#contact"
-           class="project-link"
-           data-en="Discuss a Project ↗"
-           data-id="Diskusikan Proyek ↗">
-          Discuss a Project ↗
-        </a>
-
+        <a href="#contact" class="project-link" data-en="Discuss a Project ↗" data-id="Diskusikan Proyek ↗">Discuss a Project ↗</a>
       </div>
     </article>
 
@@ -1932,18 +1527,8 @@ button{font:inherit;cursor:pointer}
   <div class="contact-container">
 
     <div>
-      <div class="section-label"
-           data-en="LET'S CONNECT"
-           data-id="MARI TERHUBUNG">
-        LET'S CONNECT
-      </div>
-
-      <h2 class="section-title"
-          data-en="Let's Work Together"
-          data-id="Mari Bekerja Sama">
-        Let's Work Together
-      </h2>
-
+      <div class="section-label" data-en="LET'S CONNECT" data-id="MARI TERHUBUNG">LET'S CONNECT</div>
+      <h2 class="section-title" data-en="Let's Work Together" data-id="Mari Bekerja Sama">Let's Work Together</h2>
       <p class="contact-text"
          data-en="I'm open to professional opportunities, collaborations, and new experiences. Feel free to reach out through the contact details below."
          data-id="Saya terbuka terhadap peluang profesional, kolaborasi, dan pengalaman baru. Silakan hubungi saya melalui informasi kontak berikut.">
@@ -1953,75 +1538,44 @@ button{font:inherit;cursor:pointer}
 
     <div class="contact-links">
 
-      <a href="mailto:your.email@example.com"
-         class="contact-link">
-
+      <!-- GANTI EMAIL INI DENGAN EMAIL AKTIFMU -->
+      <a href="mailto:your.email@example.com" class="contact-link">
         <span class="contact-icon">✉</span>
-
         <span>
           <strong>Email</strong>
           <small>your.email@example.com</small>
         </span>
-
       </a>
 
-      <a href="https://wa.me/6289643755152"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="contact-link">
-
+      <a href="https://wa.me/6289643755152" target="_blank" rel="noopener noreferrer" class="contact-link">
         <span class="contact-icon">☏</span>
-
         <span>
           <strong>WhatsApp</strong>
           <small>WhatsApp ↗</small>
         </span>
-
       </a>
 
-      <a href="https://www.linkedin.com/in/galih-permata/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="contact-link">
-
+      <a href="https://www.linkedin.com/in/galih-permata/" target="_blank" rel="noopener noreferrer" class="contact-link">
         <span class="contact-icon">in</span>
-
         <span>
           <strong>LinkedIn</strong>
           <small>linkedin.com/in/galih-permata ↗</small>
         </span>
-
       </a>
 
-      <a href="CV-Galih-Permata-Kesuma-Ananda.pdf"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="contact-link">
-
+      <a href="CV-Galih-Permata-Kesuma-Ananda.pdf" target="_blank" rel="noopener noreferrer" class="contact-link">
         <span class="contact-icon">↓</span>
-
         <span>
-          <strong data-en="Curriculum Vitae"
-                  data-id="Curriculum Vitae">
-            Curriculum Vitae
-          </strong>
-          <small data-en="View / Download CV ↗"
-                 data-id="Lihat / Unduh CV ↗">
-            View / Download CV ↗
-          </small>
+          <strong>Curriculum Vitae</strong>
+          <small data-en="View / Download CV ↗" data-id="Lihat / Unduh CV ↗">View / Download CV ↗</small>
         </span>
-
       </a>
 
     </div>
-
   </div>
-
 </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer class="footer">
   <span>© 2026 <strong>Galih Permata Kesuma Ananda</strong></span>
