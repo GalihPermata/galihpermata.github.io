@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="Portfolio of Galih Permata Kesuma Ananda, Telecommunication Engineering graduate with experience in networking, IoT, software development, and digital marketing.">
+  <meta name="description" content="Galih Permata Kesuma Ananda - Telecommunication Engineering Graduate Portfolio">
   <title>Galih Permata | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +73,7 @@
       margin: auto;
     }
 
+    /* NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
@@ -136,6 +137,7 @@
       font-weight: 700;
     }
 
+    /* HERO */
     .hero {
       padding: 105px 0 90px;
       background:
@@ -266,6 +268,7 @@
       font-weight: 700;
     }
 
+    /* GENERAL SECTIONS */
     section {
       padding: 85px 0;
     }
@@ -290,18 +293,19 @@
       max-width: 650px;
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 25px;
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 17px;
       padding: 27px;
       box-shadow: var(--shadow);
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 25px;
     }
 
     .about-text {
@@ -361,7 +365,7 @@
       border: 1px solid var(--border);
     }
 
-    .interest .interest-icon {
+    .interest-icon {
       font-size: 22px;
       margin-bottom: 10px;
     }
@@ -376,6 +380,7 @@
       color: var(--muted);
     }
 
+    /* SKILLS */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -411,8 +416,8 @@
       margin-bottom: 15px;
     }
 
+    /* EXPERIENCE */
     .timeline {
-      position: relative;
       display: grid;
       gap: 22px;
     }
@@ -455,6 +460,7 @@
       margin-top: 7px;
     }
 
+    /* PROJECTS */
     .project-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -521,6 +527,7 @@
       font-weight: 800;
     }
 
+    /* CONTACT */
     .contact-box {
       padding: 45px;
       border-radius: 22px;
@@ -572,6 +579,7 @@
       border-top: 1px solid var(--border);
     }
 
+    /* RESPONSIVE */
     @media (max-width: 850px) {
       .nav-links {
         gap: 13px;
@@ -656,8 +664,11 @@
 </head>
 
 <body>
+
+  <!-- NAVIGATION -->
   <header class="navbar">
     <div class="container nav-inner">
+
       <a href="#home" class="logo">Galih<span>.</span></a>
 
       <ul class="nav-links">
@@ -670,20 +681,26 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="languageToggle" aria-label="Change language">ID</button>
-        <button class="icon-btn" id="themeToggle" aria-label="Change theme">☾</button>
+        <button class="icon-btn" id="languageToggle">ID</button>
+        <button class="icon-btn" id="themeToggle">☾</button>
       </div>
+
     </div>
   </header>
 
   <main>
+
     <!-- HERO -->
     <section class="hero" id="home">
       <div class="container hero-grid">
+
         <div>
           <div class="eyebrow" data-en="Hello, I'm" data-id="Halo, saya">Hello, I'm</div>
 
-          <h1>Galih Permata<br><span>Kesuma Ananda.</span></h1>
+          <h1>
+            Galih Permata<br>
+            <span>Kesuma Ananda.</span>
+          </h1>
 
           <p class="hero-description"
              data-en="A Telecommunication Engineering graduate with interests in networking, IoT systems, software development, and digital marketing. I enjoy combining technical knowledge with creative problem-solving to build meaningful solutions."
@@ -692,8 +709,15 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary" data-en="Explore My Work ↗" data-id="Lihat Portofolio ↗">Explore My Work ↗</a>
-            <a href="CV-Galih-Permata-Kesuma-Ananda.pdf" class="btn btn-outline" download data-en="Download CV ↓" data-id="Unduh CV ↓">Download CV ↓</a>
+            <a href="#projects" class="btn btn-primary"
+               data-en="Explore My Work ↗" data-id="Lihat Portofolio ↗">
+              Explore My Work ↗
+            </a>
+
+            <a href="CV-Galih-Permata-Kesuma-Ananda.pdf" class="btn btn-outline" download
+               data-en="Download CV ↓" data-id="Unduh CV ↓">
+              Download CV ↓
+            </a>
           </div>
 
           <div class="hero-facts">
@@ -701,10 +725,12 @@
               <strong>3.82</strong>
               <span data-en="GPA / 4.00" data-id="IPK / 4.00">GPA / 4.00</span>
             </div>
+
             <div class="fact">
               <strong>2026</strong>
               <span data-en="Graduate" data-id="Tahun Lulus">Graduate</span>
             </div>
+
             <div class="fact">
               <strong>IEEE</strong>
               <span data-en="Conference Publication" data-id="Publikasi Konferensi">Conference Publication</span>
@@ -714,19 +740,23 @@
 
         <div class="profile-wrap">
           <div class="profile-frame">
-            <img src="Galih.jpg" alt="Galih Permata Kesuma Ananda"
-                 onerror="this.style.display='none'">
+            <img src="Galih.jpg" alt="Galih Permata Kesuma Ananda">
           </div>
-          <div class="profile-note" data-en="Telecommunication Engineering Graduate" data-id="Lulusan Teknik Telekomunikasi">
+
+          <div class="profile-note"
+               data-en="Telecommunication Engineering Graduate"
+               data-id="Lulusan Teknik Telekomunikasi">
             Telecommunication Engineering Graduate
           </div>
         </div>
+
       </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about">
       <div class="container">
+
         <div class="section-heading">
           <div class="eyebrow" data-en="Get to know me" data-id="Kenali saya">Get to know me</div>
           <h2 data-en="About Me" data-id="Tentang Saya">About Me</h2>
@@ -737,6 +767,7 @@
         </div>
 
         <div class="about-grid">
+
           <div class="card about-text">
             <p data-en="I am a graduate of Telecommunication Engineering from Telkom University with a strong interest in technology, networking, and digital innovation. During my studies, I developed technical skills through laboratory activities, practical projects, and an IoT-based final project."
                data-id="Saya merupakan lulusan S1 Teknik Telekomunikasi dari Telkom University dengan minat yang kuat pada teknologi, jaringan, dan inovasi digital. Selama masa studi, saya mengembangkan keterampilan teknis melalui kegiatan laboratorium, proyek praktis, dan tugas akhir berbasis IoT.">
@@ -750,6 +781,7 @@
           </div>
 
           <div class="card highlight-list">
+
             <div class="highlight">
               <div class="highlight-icon">🎓</div>
               <div>
@@ -762,7 +794,10 @@
               <div class="highlight-icon">🏅</div>
               <div>
                 <strong data-en="Academic Achievement" data-id="Prestasi Akademik">Academic Achievement</strong>
-                <span data-en="Cum Laude – GPA 3.82 / 4.00" data-id="Cum Laude – IPK 3,82 / 4,00">Cum Laude – GPA 3.82 / 4.00</span>
+                <span data-en="Cum Laude – GPA 3.82 / 4.00"
+                      data-id="Cum Laude – IPK 3,82 / 4,00">
+                  Cum Laude – GPA 3.82 / 4.00
+                </span>
               </div>
             </div>
 
@@ -770,13 +805,17 @@
               <div class="highlight-icon">📄</div>
               <div>
                 <strong data-en="Publication" data-id="Publikasi">Publication</strong>
-                <span data-en="IEEE Conference Publication" data-id="Publikasi Konferensi IEEE">IEEE Conference Publication</span>
+                <span data-en="IEEE Conference Publication" data-id="Publikasi Konferensi IEEE">
+                  IEEE Conference Publication
+                </span>
               </div>
             </div>
+
           </div>
         </div>
 
         <div class="interest-grid">
+
           <div class="interest">
             <div class="interest-icon">📡</div>
             <h3>Telecommunication & Network</h3>
@@ -803,6 +842,7 @@
               Social media management, content creation, design, and digital communication.
             </p>
           </div>
+
         </div>
       </div>
     </section>
@@ -810,6 +850,7 @@
     <!-- SKILLS -->
     <section id="skills">
       <div class="container">
+
         <div class="section-heading">
           <div class="eyebrow" data-en="What I can do" data-id="Kemampuan saya">What I can do</div>
           <h2 data-en="Skills & Technologies" data-id="Keahlian & Teknologi">Skills & Technologies</h2>
@@ -820,6 +861,7 @@
         </div>
 
         <div class="skills-grid">
+
           <div class="card skill-card">
             <h3>📡 Telecommunication & Networking</h3>
             <div class="tags">
@@ -867,6 +909,7 @@
               <span class="tag">Digital Communication</span>
             </div>
           </div>
+
         </div>
 
         <div class="card tools-card">
@@ -885,12 +928,14 @@
             <span class="tag">CST Studio Suite</span>
           </div>
         </div>
+
       </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience">
       <div class="container">
+
         <div class="section-heading">
           <div class="eyebrow" data-en="My journey" data-id="Perjalanan saya">My journey</div>
           <h2 data-en="Experience" data-id="Pengalaman">Experience</h2>
@@ -937,16 +982,22 @@
                   data-id="Magang – Operasional Jaringan Telekomunikasi">
                 Internship – Telecommunication Network Operations
               </h3>
-              <div class="timeline-company">PT PLN Icon Plus – SBU Regional Jakarta & Banten</div>
+
+              <div class="timeline-company">
+                PT PLN Icon Plus – SBU Regional Jakarta & Banten
+              </div>
+
               <ul>
                 <li data-en="Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects."
                     data-id="Mengelola izin kerja harian melalui sistem Inspekta dan mendigitalisasi laporan Preventive Maintenance untuk proyek regional.">
                   Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects.
                 </li>
+
                 <li data-en="Assisted with fiber optic splicing and Joint Box configuration alongside the UGC team during network recovery in Pamulang–Jombang."
                     data-id="Membantu penyambungan (splicing) serat optik dan konfigurasi Joint Box bersama tim UGC saat pemulihan jaringan di Pamulang–Jombang.">
                   Assisted with fiber optic splicing and Joint Box configuration alongside the UGC team during network recovery in Pamulang–Jombang.
                 </li>
+
                 <li data-en="Installed Fiber Access Terminal (FAT) 1:8 to expand customer access and documented ADSS cable anomalies during field patrols."
                     data-id="Memasang Fiber Access Terminal (FAT) 1:8 untuk perluasan akses pelanggan dan mendokumentasikan anomali kabel ADSS saat patroli lapangan.">
                   Installed Fiber Access Terminal (FAT) 1:8 to expand customer access and documented ADSS cable anomalies during field patrols.
@@ -959,9 +1010,7 @@
           <article class="timeline-item">
             <div class="timeline-date">Jan 2023 – Dec 2023</div>
             <div class="timeline-content">
-              <h3 data-en="Marketing – YouTube FGD" data-id="Marketing – YouTube FGD">
-                Marketing – YouTube FGD
-              </h3>
+              <h3>Marketing – YouTube FGD</h3>
               <div class="timeline-company">Telkom University</div>
               <ul>
                 <li data-en="Facilitated brainstorming discussions and content planning with talent."
@@ -980,9 +1029,7 @@
           <article class="timeline-item">
             <div class="timeline-date">Jan 2024 – Dec 2024</div>
             <div class="timeline-content">
-              <h3 data-en="Marketing – Instagram Live FGD" data-id="Marketing – Instagram Live FGD">
-                Marketing – Instagram Live FGD
-              </h3>
+              <h3>Marketing – Instagram Live FGD</h3>
               <div class="timeline-company">Telkom University</div>
               <ul>
                 <li data-en="Planned live session calendars, topics, scripts, and interview questions."
@@ -1001,9 +1048,7 @@
           <article class="timeline-item">
             <div class="timeline-date">Jan 2025 – Dec 2025</div>
             <div class="timeline-content">
-              <h3 data-en="Treasurer – Marketing" data-id="Bendahara – Marketing">
-                Treasurer – Marketing
-              </h3>
+              <h3 data-en="Treasurer – Marketing" data-id="Bendahara – Marketing">Treasurer – Marketing</h3>
               <div class="timeline-company">Telkom University</div>
               <ul>
                 <li data-en="Managed operational income and expenses, financial reports, and talent honorarium administration for promotional activities."
@@ -1022,16 +1067,18 @@
                 Laboratory & Teaching Assistant
               </h3>
               <div class="timeline-company">Telkom University – Telecommunication Engineering</div>
+
               <ul>
                 <li data-en="Supported laboratory sessions, practical activities, and student learning."
                     data-id="Mendukung kegiatan laboratorium, praktikum, dan proses pembelajaran mahasiswa.">
                   Supported laboratory sessions, practical activities, and student learning.
                 </li>
-                <li data-en="Assisted in the following subjects:"
+                <li data-en="Assisted in practical sessions for the following subjects:"
                     data-id="Membantu kegiatan praktikum pada mata kuliah berikut:">
-                  Assisted in the following subjects:
+                  Assisted in practical sessions for the following subjects:
                 </li>
               </ul>
+
               <div class="tags" style="margin-top:13px">
                 <span class="tag">Basic Physics Laboratory</span>
                 <span class="tag">Algorithms and Programming</span>
@@ -1053,6 +1100,7 @@
     <!-- PROJECTS -->
     <section id="projects">
       <div class="container">
+
         <div class="section-heading">
           <div class="eyebrow" data-en="Selected works" data-id="Karya pilihan">Selected works</div>
           <h2 data-en="Projects & Portfolio" data-id="Proyek & Portofolio">Projects & Portfolio</h2>
@@ -1067,40 +1115,50 @@
           <!-- SMART PARKING -->
           <article class="project-card">
             <div class="project-image">
-              <img src="smart-parking.jpeg" alt="Smart Rotary Parking IoT project"
-                   onerror="this.style.display='none'">
+              <img src="smart-parking.jpeg" alt="Smart Rotary Parking IoT project">
             </div>
+
             <div class="project-body">
               <div class="project-type">IoT · Android · Firebase</div>
+
               <h3 data-en="Smart Rotary Parking Based on IoT and Android"
                   data-id="Smart Rotary Parking Berbasis IoT dan Android">
                 Smart Rotary Parking Based on IoT and Android
               </h3>
+
               <p data-en="Developed an IoT-based rotary parking prototype integrated with an Android application, ESP32, Firebase Realtime Database, QR Code Scanner, ultrasonic sensors, and a stepper motor."
                  data-id="Mengembangkan prototipe rotary parking berbasis IoT yang terintegrasi dengan aplikasi Android, ESP32, Firebase Realtime Database, QR Code Scanner, sensor ultrasonik, dan motor stepper.">
                 Developed an IoT-based rotary parking prototype integrated with an Android application, ESP32, Firebase Realtime Database, QR Code Scanner, ultrasonic sensors, and a stepper motor.
               </p>
-              <a class="project-link" href="#contact" data-en="Discuss Project ↗" data-id="Diskusikan Proyek ↗">Discuss Project ↗</a>
+
+              <a class="project-link" href="#contact"
+                 data-en="Discuss Project ↗" data-id="Diskusikan Proyek ↗">
+                Discuss Project ↗
+              </a>
             </div>
           </article>
 
-          <!-- IEEE -->
+          <!-- IEEE PUBLICATION -->
           <article class="project-card">
             <div class="project-image">
-              <img src="ieee-paper.png" alt="IEEE conference publication"
-                   onerror="this.style.display='none'">
+              <img src="ieee-paper.png" alt="IEEE conference publication">
             </div>
+
             <div class="project-body">
               <div class="project-type">Research · IEEE Publication</div>
+
               <h3 data-en="IEEE Conference Publication"
                   data-id="Publikasi Konferensi IEEE">
                 IEEE Conference Publication
               </h3>
+
               <p data-en="Published research on the implementation of an Android application for an IoT-based Smart Rotary Parking System using Firebase Realtime Database and QR Code."
                  data-id="Publikasi penelitian mengenai implementasi aplikasi Android untuk sistem Smart Rotary Parking berbasis IoT menggunakan Firebase Realtime Database dan QR Code.">
                 Published research on the implementation of an Android application for an IoT-based Smart Rotary Parking System using Firebase Realtime Database and QR Code.
               </p>
-              <a class="project-link" href="https://ieeexplore.ieee.org/document/11792184"
+
+              <a class="project-link"
+                 href="https://ieeexplore.ieee.org/document/11792184"
                  target="_blank" rel="noopener"
                  data-en="View IEEE Publication ↗" data-id="Lihat Publikasi IEEE ↗">
                 View IEEE Publication ↗
@@ -1108,43 +1166,55 @@
             </div>
           </article>
 
-          <!-- PLN INTERNSHIP -->
+          <!-- PLN ICON PLUS INTERNSHIP -->
           <article class="project-card">
             <div class="project-image">
-              <img src="pln-internship.jpeg" alt="PT PLN Icon Plus internship"
-                   onerror="this.style.display='none'">
+              <img src="pln-internship.jpeg" alt="PT PLN Icon Plus internship">
             </div>
+
             <div class="project-body">
               <div class="project-type">Internship · Fiber Optic Network</div>
+
               <h3 data-en="PT PLN Icon Plus Internship"
                   data-id="Magang PT PLN Icon Plus">
                 PT PLN Icon Plus Internship
               </h3>
+
               <p data-en="Field experience in telecommunication network operations, fiber optic splicing, Joint Box configuration, FAT installation, and Preventive Maintenance documentation at SBU Regional Jakarta & Banten."
                  data-id="Pengalaman lapangan dalam operasional jaringan telekomunikasi, splicing fiber optik, konfigurasi Joint Box, pemasangan FAT, dan dokumentasi Preventive Maintenance di SBU Regional Jakarta & Banten.">
                 Field experience in telecommunication network operations, fiber optic splicing, Joint Box configuration, FAT installation, and Preventive Maintenance documentation at SBU Regional Jakarta & Banten.
               </p>
-              <a class="project-link" href="#contact" data-en="More Information ↗" data-id="Informasi Lebih Lanjut ↗">More Information ↗</a>
+
+              <a class="project-link" href="#contact"
+                 data-en="More Information ↗" data-id="Informasi Lebih Lanjut ↗">
+                More Information ↗
+              </a>
             </div>
           </article>
 
           <!-- CREATIVE WORK -->
           <article class="project-card">
             <div class="project-image">
-              <img src="creative-work.jpg" alt="Digital marketing and creative content"
-                   onerror="this.style.display='none'">
+              <img src="creative-work.png" alt="Digital marketing and creative content">
             </div>
+
             <div class="project-body">
               <div class="project-type">Digital Marketing · Creative</div>
+
               <h3 data-en="Digital Marketing & Creative Content"
                   data-id="Digital Marketing & Konten Kreatif">
                 Digital Marketing & Creative Content
               </h3>
+
               <p data-en="A collection of creative work including social media content, promotional designs, product photography, and digital marketing materials."
                  data-id="Kumpulan karya kreatif yang mencakup konten media sosial, desain promosi, fotografi produk, dan materi digital marketing.">
                 A collection of creative work including social media content, promotional designs, product photography, and digital marketing materials.
               </p>
-              <a class="project-link" href="#contact" data-en="View More ↗" data-id="Lihat Lebih Lanjut ↗">View More ↗</a>
+
+              <a class="project-link" href="#contact"
+                 data-en="View More ↗" data-id="Lihat Lebih Lanjut ↗">
+                View More ↗
+              </a>
             </div>
           </article>
 
@@ -1155,14 +1225,20 @@
     <!-- CONTACT -->
     <section id="contact">
       <div class="container">
+
         <div class="contact-box">
+
           <div>
             <div class="eyebrow" style="color:#8fb0ff"
-                 data-en="Let's connect" data-id="Mari terhubung">Let's connect</div>
+                 data-en="Let's connect" data-id="Mari terhubung">
+              Let's connect
+            </div>
+
             <h2 data-en="Have a project or opportunity in mind?"
                 data-id="Punya proyek atau peluang kerja sama?">
               Have a project or opportunity in mind?
             </h2>
+
             <p data-en="Feel free to reach out. I'm open to professional opportunities, collaboration, and new experiences."
                data-id="Jangan ragu untuk menghubungi saya. Saya terbuka terhadap peluang profesional, kolaborasi, dan pengalaman baru.">
               Feel free to reach out. I'm open to professional opportunities, collaboration, and new experiences.
@@ -1170,27 +1246,39 @@
           </div>
 
           <div class="contact-links">
+
+            <!-- GANTI EMAIL INI DENGAN EMAIL AKTIF -->
             <a href="mailto:your.email@example.com">
-              <span>Email</span><span>↗</span>
+              <span>Email</span>
+              <span>↗</span>
             </a>
+
             <a href="https://wa.me/6289643755152" target="_blank" rel="noopener">
-              <span>WhatsApp</span><span>↗</span>
+              <span>WhatsApp</span>
+              <span>↗</span>
             </a>
-            <a href="https://www.linkedin.com/in/galih-permata/" target="_blank" rel="noopener">
-              <span>LinkedIn</span><span>↗</span>
+
+            <a href="https://www.linkedin.com/in/galih-permata/"
+               target="_blank" rel="noopener">
+              <span>LinkedIn</span>
+              <span>↗</span>
             </a>
+
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <div class="container">
       © <span id="year"></span> Galih Permata Kesuma Ananda. All rights reserved.
     </div>
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script>
     const body = document.body;
     const languageToggle = document.getElementById("languageToggle");
@@ -1199,6 +1287,7 @@
     let currentLanguage = localStorage.getItem("galih-language") || "en";
     let currentTheme = localStorage.getItem("galih-theme") || "light";
 
+    // LANGUAGE
     function updateLanguage(language) {
       currentLanguage = language;
       document.documentElement.lang = language;
@@ -1208,28 +1297,38 @@
       });
 
       languageToggle.textContent = language === "en" ? "ID" : "EN";
+
       localStorage.setItem("galih-language", language);
     }
 
+    // DARK / LIGHT MODE
     function updateTheme(theme) {
       currentTheme = theme;
+
       body.setAttribute("data-theme", theme);
+
       themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+
       localStorage.setItem("galih-theme", theme);
     }
 
+    // LANGUAGE BUTTON
     languageToggle.addEventListener("click", () => {
       updateLanguage(currentLanguage === "en" ? "id" : "en");
     });
 
+    // THEME BUTTON
     themeToggle.addEventListener("click", () => {
       updateTheme(currentTheme === "light" ? "dark" : "light");
     });
 
+    // CURRENT YEAR
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // INITIAL SETTINGS
     updateLanguage(currentLanguage);
     updateTheme(currentTheme);
   </script>
+
 </body>
 </html>
