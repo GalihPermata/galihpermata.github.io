@@ -1,1334 +1,2085 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="Galih Permata Kesuma Ananda - Telecommunication Engineering Graduate Portfolio">
-  <title>Galih Permata | Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --surface-soft: #edf2f9;
-      --text: #182438;
-      --muted: #68778d;
-      --primary: #2463eb;
-      --primary-soft: #e8efff;
-      --border: #e2e8f0;
-      --navy: #101a2b;
-      --shadow: 0 15px 45px rgba(20, 38, 70, .07);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1220;
-      --surface: #121d30;
-      --surface-soft: #19273d;
-      --text: #edf3ff;
-      --muted: #a0aec3;
-      --primary: #75a0ff;
-      --primary-soft: #1c3156;
-      --border: #28374d;
-      --navy: #080e19;
-      --shadow: 0 15px 45px rgba(0, 0, 0, .2);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "DM Sans", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      transition: background .3s, color .3s;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: "Manrope", sans-serif;
-      line-height: 1.3;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    /* NAVBAR */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(15px);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-family: "Manrope", sans-serif;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--primary);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 11px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* HERO */
-    .hero {
-      padding: 105px 0 90px;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(36, 99, 235, .12), transparent 30%),
-        var(--bg);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr .65fr;
-      align-items: center;
-      gap: 65px;
-    }
-
-    .eyebrow {
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      letter-spacing: -2.8px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: var(--primary);
-    }
-
-    .hero-description {
-      color: var(--muted);
-      max-width: 610px;
-      font-size: 16px;
-      margin-bottom: 28px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 35px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 21px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      color: white;
-      background: var(--primary);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(36, 99, 235, .25);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .hero-facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-    }
-
-    .fact strong {
-      display: block;
-      font-size: 19px;
-      font-family: "Manrope", sans-serif;
-    }
-
-    .fact span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .profile-wrap {
-      position: relative;
-      max-width: 320px;
-      margin: auto;
-    }
-
-    .profile-frame {
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border-radius: 25px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .profile-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .profile-note {
-      position: absolute;
-      bottom: 20px;
-      left: -35px;
-      padding: 13px 17px;
-      border-radius: 13px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* GENERAL SECTIONS */
-    section {
-      padding: 85px 0;
-    }
-
-    .section-heading {
-      margin-bottom: 38px;
-    }
-
-    .section-heading .eyebrow {
-      margin-bottom: 9px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(27px, 4vw, 37px);
-      letter-spacing: -1.2px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 10px;
-      max-width: 650px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 27px;
-      box-shadow: var(--shadow);
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 25px;
-    }
-
-    .about-text {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .about-text p + p {
-      margin-top: 15px;
-    }
-
-    .highlight-list {
-      display: grid;
-      gap: 17px;
-    }
-
-    .highlight {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-    }
-
-    .highlight-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 17px;
-    }
-
-    .highlight strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .highlight span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .interest-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .interest {
-      padding: 21px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .interest-icon {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .interest h3 {
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    .interest p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* SKILLS */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 17px;
-    }
-
-    .skill-card h3 {
-      font-size: 16px;
-      margin-bottom: 15px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      padding: 7px 11px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .tools-card {
-      margin-top: 18px;
-    }
-
-    .tools-card h3 {
-      font-size: 16px;
-      margin-bottom: 15px;
-    }
-
-    /* EXPERIENCE */
-    .timeline {
-      display: grid;
-      gap: 22px;
-    }
-
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 25px;
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .timeline-date {
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .timeline-content h3 {
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-
-    .timeline-company {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    .timeline-content ul {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .timeline-content li + li {
-      margin-top: 7px;
-    }
-
-    /* PROJECTS */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .project-card {
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      box-shadow: var(--shadow);
-      transition: transform .25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .project-image {
-      height: 230px;
-      background: var(--surface-soft);
-      overflow: hidden;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .4s;
-    }
-
-    .project-card:hover .project-image img {
-      transform: scale(1.04);
-    }
-
-    .project-body {
-      padding: 23px;
-    }
-
-    .project-type {
-      color: var(--primary);
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 8px;
-    }
-
-    .project-body h3 {
-      font-size: 17px;
-      margin-bottom: 9px;
-    }
-
-    .project-body p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .project-link {
-      font-size: 12px;
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    /* CONTACT */
-    .contact-box {
-      padding: 45px;
-      border-radius: 22px;
-      background: var(--navy);
-      color: white;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 30px;
-      align-items: center;
-    }
-
-    .contact-box h2 {
-      font-size: clamp(27px, 4vw, 37px);
-      margin-bottom: 13px;
-    }
-
-    .contact-box p {
-      color: #b9c6d9;
-      font-size: 13px;
-    }
-
-    .contact-links {
-      display: grid;
-      gap: 11px;
-    }
-
-    .contact-links a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 15px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 10px;
-      color: white;
-      font-size: 12px;
-      transition: .2s;
-    }
-
-    .contact-links a:hover {
-      background: rgba(255,255,255,.1);
-      border-color: #75a0ff;
-    }
-
-    footer {
-      padding: 25px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 850px) {
-      .nav-links {
-        gap: 13px;
-      }
-
-      .hero-grid {
-        gap: 30px;
-      }
-
-      .timeline-item {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .nav-inner {
-        flex-wrap: wrap;
-        padding: 13px 0;
-      }
-
-      .nav-links {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-        padding: 7px 0;
-        gap: 20px;
-      }
-
-      .nav-links a {
-        white-space: nowrap;
-      }
-
-      .hero {
-        padding: 65px 0;
-      }
-
-      .hero-grid,
-      .about-grid,
-      .skills-grid,
-      .project-grid,
-      .contact-box {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
-        text-align: center;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons,
-      .hero-facts {
-        justify-content: center;
-      }
-
-      .profile-wrap {
-        max-width: 250px;
-        margin-top: 15px;
-      }
-
-      .profile-note {
-        left: -15px;
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .interest-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-box {
-        padding: 28px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a2b">
+<title>Galih / Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f5f6f2;
+  --surface:#ffffff;
+  --text:#142238;
+  --muted:#69778a;
+  --accent:#386bd8;
+  --accent2:#a9c4ff;
+  --line:rgba(20,34,56,.12);
+  --nav:rgba(245,246,242,.88);
+  --shadow:0 20px 60px rgba(29,53,87,.12);
+}
+
+body.dark {
+  --bg:#101a2b;
+  --surface:#19263a;
+  --text:#f1f5fb;
+  --muted:#a4b1c3;
+  --accent:#85aaff;
+  --accent2:#31558f;
+  --line:rgba(255,255,255,.12);
+  --nav:rgba(16,26,43,.90);
+  --shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .35s,color .35s;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+
+/* NAVIGATION */
+
+.navbar {
+  min-height:82px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--nav);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  font-family:'Manrope',sans-serif;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-1px;
+  white-space:nowrap;
+}
+
+.brand span{color:var(--accent)}
+
+.nav-menu {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-menu a {
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  transition:.25s;
+}
+
+.nav-menu a:hover{color:var(--accent)}
+
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-btn {
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:30px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.nav-btn:hover{border-color:var(--accent)}
+#themeBtn{font-size:17px;padding:7px 11px}
+
+/* HERO */
+
+.hero {
+  min-height:calc(100vh - 82px);
+  padding:65px 9% 75px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:55px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:470px;
+  height:470px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.045;
+  top:-220px;
+  right:-120px;
+  pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.eyebrow:before {
+  content:"";
+  width:27px;
+  height:2px;
+  background:var(--accent);
+}
+
+.hero h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(43px,5.5vw,72px);
+  line-height:1.08;
+  letter-spacing:-3.5px;
+  font-weight:800;
+  margin:25px 0 17px;
+}
+
+.hero h1 span{color:var(--accent)}
+
+.hero-role {
+  font-size:clamp(17px,2vw,23px);
+  font-weight:700;
+  margin-bottom:23px;
+  line-height:1.5;
+}
+
+.hero-description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  max-width:550px;
+}
+
+.hero-buttons {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:32px;
+}
+
+.primary-btn {
+  background:var(--accent);
+  color:white;
+  padding:14px 23px;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 9px 25px rgba(56,107,216,.22);
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(56,107,216,.3);
+}
+
+.secondary-btn {
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:13px 22px;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.secondary-btn:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+/* PROFILE AND INTERESTS */
+
+.hero-visual {
+  min-height:520px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:26px;
+  z-index:2;
+}
+
+.photo-frame {
+  position:relative;
+  width:min(310px,78%);
+  height:350px;
+  border-radius:160px 160px 24px 24px;
+  background:linear-gradient(145deg,var(--accent),var(--accent2));
+  padding:7px;
+  transform:rotate(2deg);
+  box-shadow:var(--shadow);
+  flex-shrink:0;
+}
+
+.photo-frame:before {
+  content:"";
+  position:absolute;
+  inset:17px -15px -15px 17px;
+  border:1px solid var(--accent);
+  border-radius:160px 160px 24px 24px;
+  z-index:-1;
+}
+
+.photo-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:155px 155px 20px 20px;
+  display:block;
+  background:var(--surface);
+}
+
+.photo-placeholder {
+  display:none;
+  height:100%;
+  width:100%;
+  border-radius:155px 155px 20px 20px;
+  background:var(--surface);
+  color:var(--muted);
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+
+/* INTEREST PANEL */
+
+.interest-panel {
+  width:min(390px,100%);
+  padding:24px 25px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.interest-panel:before {
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  opacity:.12;
+  right:-38px;
+  top:-38px;
+  pointer-events:none;
+}
+
+.interest-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:18px;
+  position:relative;
+}
+
+.interest-decoration {
+  color:var(--accent);
+  font-size:23px;
+}
+
+.interest-list {
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.interest-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--text);
+}
+
+.interest-icon {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  background:rgba(56,107,216,.10);
+  color:var(--accent);
+  border-radius:11px;
+  flex-shrink:0;
+  font-size:16px;
+}
+
+/* SCROLL */
+
+.scroll-note {
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.scroll-line {
+  height:28px;
+  width:1px;
+  background:var(--accent);
+}
+
+/* =================================
+   GENERAL SECTION
+================================= */
+
+.section {
+  padding:105px 9%;
+  scroll-margin-top:80px;
+}
+
+.section-heading {
+  max-width:700px;
+  margin-bottom:48px;
+}
+
+.section-label {
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.section-title {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(30px,4vw,45px);
+  line-height:1.2;
+  letter-spacing:-1.5px;
+  margin-bottom:17px;
+}
+
+.section-description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  max-width:650px;
+}
+
+/* ABOUT */
+
+.about-section {
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:55px;
+  align-items:start;
+}
+
+.about-text p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-bottom:17px;
+}
+
+.about-cards {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.info-card {
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:23px;
+  border-radius:18px;
+  transition:.3s;
+}
+
+.info-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+}
+
+.info-card-icon {
+  font-size:22px;
+  margin-bottom:17px;
+}
+
+.info-card h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.info-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.about-highlight {
+  grid-column:1/-1;
+  background:rgba(56,107,216,.08);
+  border:1px solid rgba(56,107,216,.18);
+  padding:22px;
+  border-radius:18px;
+}
+
+.about-highlight strong {
+  color:var(--accent);
+  display:block;
+  font-family:'Manrope',sans-serif;
+  font-size:25px;
+  margin-bottom:5px;
+}
+
+.about-highlight span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.skill-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px;
+  transition:.3s;
+}
+
+.skill-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+  box-shadow:var(--shadow);
+}
+
+.skill-card-top {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.skill-icon {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  background:rgba(56,107,216,.10);
+  font-size:20px;
+}
+
+.skill-card h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:16px;
+}
+
+.skill-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+.skill-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.skill-tags span {
+  padding:7px 11px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  border-radius:30px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+/* TOOLS */
+
+.tools-area {
+  margin-top:45px;
+}
+
+.tools-title {
+  font-family:'Manrope',sans-serif;
+  font-size:18px;
+  margin-bottom:18px;
+}
+
+.tools-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.tool-item {
+  padding:11px 16px;
+  border-radius:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  transition:.25s;
+}
+
+.tool-item:hover {
+  color:var(--accent);
+  border-color:var(--accent);
+}
+
+/* EXPERIENCE */
+
+.experience-section {
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.experience-list {
+  max-width:900px;
+  position:relative;
+  margin-left:8px;
+}
+
+.experience-list:before {
+  content:"";
+  position:absolute;
+  top:8px;
+  bottom:8px;
+  left:7px;
+  width:1px;
+  background:var(--line);
+}
+
+.experience-item {
+  position:relative;
+  padding-left:38px;
+  padding-bottom:35px;
+}
+
+.experience-item:last-child {
+  padding-bottom:0;
+}
+
+.experience-dot {
+  position:absolute;
+  left:0;
+  top:5px;
+  width:15px;
+  height:15px;
+  background:var(--accent);
+  border:4px solid var(--bg);
+  border-radius:50%;
+  box-shadow:0 0 0 1px var(--accent);
+}
+
+.experience-card {
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px 28px;
+  transition:.3s;
+}
+
+.experience-card:hover {
+  border-color:var(--accent);
+  transform:translateX(5px);
+}
+
+.experience-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.experience-date {
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.experience-type {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  padding:6px 10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:30px;
+}
+
+.experience-card h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.experience-company {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:15px;
+}
+
+.experience-card ul {
+  padding-left:18px;
+  color:var(--muted);
+}
+
+.experience-card li {
+  font-size:12px;
+  line-height:1.9;
+  margin-bottom:7px;
+}
+
+/* PROJECTS */
+
+.projects-section {
+  background:var(--bg);
+}
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+
+.project-card {
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.project-card:hover {
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+  border-color:var(--accent);
+}
+
+.project-image {
+  width:100%;
+  height:230px;
+  background:var(--bg);
+  overflow:hidden;
+}
+
+.project-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
+}
+
+.project-card:hover .project-image img {
+  transform:scale(1.04);
+}
+
+.project-content {
+  padding:25px;
+}
+
+.project-category {
+  color:var(--accent);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:11px;
+}
+
+.project-content h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+.project-content p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+.project-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:20px;
+}
+
+.project-tags span {
+  padding:6px 10px;
+  border-radius:30px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+}
+
+.project-link {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:800;
+}
+
+.project-link:hover {
+  gap:12px;
+}
+
+/* CONTACT */
+
+.contact-section {
+  background:var(--surface);
+  border-top:1px solid var(--line);
+}
+
+.contact-container {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.contact-text {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  max-width:500px;
+}
+
+.contact-links {
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.contact-link {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:17px 19px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:15px;
+  transition:.3s;
+}
+
+.contact-link:hover {
+  border-color:var(--accent);
+  transform:translateX(5px);
+}
+
+.contact-icon {
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  background:rgba(56,107,216,.10);
+  color:var(--accent);
+  border-radius:12px;
+  font-size:17px;
+  flex-shrink:0;
+}
+
+.contact-link strong {
+  display:block;
+  font-size:12px;
+  margin-bottom:4px;
+}
+
+.contact-link small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+/* FOOTER */
+
+.footer {
+  padding:25px 9%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer strong {
+  color:var(--accent);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+  .navbar{padding:0 5%}
+  .nav-menu{gap:14px}
+  .hero{padding-left:6%;padding-right:6%;gap:30px}
+  .section{padding-left:7%;padding-right:7%}
+}
+
+@media(max-width:760px) {
+  .navbar {
+    min-height:75px;
+    padding:15px 5%;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+
+  .nav-menu {
+    order:3;
+    width:100%;
+    justify-content:space-between;
+    gap:12px;
+    overflow-x:auto;
+    padding:5px 0;
+  }
+
+  .nav-menu a{font-size:10px;white-space:nowrap}
+  .nav-actions{margin-left:auto}
+  .nav-btn{padding:8px 10px}
+
+  .hero {
+    grid-template-columns:1fr;
+    padding:55px 7% 80px;
+    gap:38px;
+  }
+
+  .hero-visual {
+    grid-row:1;
+    min-height:auto;
+    gap:24px;
+  }
+
+  .photo-frame {
+    height:310px;
+    width:245px;
+  }
+
+  .interest-panel {
+    width:min(390px,100%);
+  }
+
+  .hero h1{letter-spacing:-2px}
+  .scroll-note{display:none}
+
+  .section {
+    padding:75px 7%;
+  }
+
+  .about-grid,
+  .contact-container {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns:1fr;
+  }
+
+  .project-image {
+    height:220px;
+  }
+
+  .footer {
+    padding:22px 7%;
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:480px) {
+  .brand{font-size:18px}
+  .nav-btn{font-size:10px}
+  .interest-panel{padding:20px}
+  .interest-item{font-size:11px}
+
+  .about-cards {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .info-card {
+    padding:17px;
+  }
+
+  .experience-card {
+    padding:20px;
+  }
+
+  .experience-card h3 {
+    font-size:15px;
+  }
+
+  .project-content {
+    padding:20px;
+  }
+}
+
+@media(max-width:390px) {
+  .about-cards {
+    grid-template-columns:1fr;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="navbar">
-    <div class="container nav-inner">
+<header class="navbar">
 
-      <a href="#home" class="logo">Galih<span>.</span></a>
+  <a href="#home" class="brand">Galih<span>/</span>Portfolio</a>
 
-      <ul class="nav-links">
-        <li><a href="#home" data-en="Home" data-id="Beranda">Home</a></li>
-        <li><a href="#about" data-en="About" data-id="Tentang">About</a></li>
-        <li><a href="#skills" data-en="Skills" data-id="Keahlian">Skills</a></li>
-        <li><a href="#experience" data-en="Experience" data-id="Pengalaman">Experience</a></li>
-        <li><a href="#projects" data-en="Projects" data-id="Proyek">Projects</a></li>
-        <li><a href="#contact" data-en="Contact" data-id="Kontak">Contact</a></li>
-      </ul>
+  <nav class="nav-menu">
+    <a href="#home" data-en="Home" data-id="Home">Home</a>
+    <a href="#about" data-en="About" data-id="Tentang">About</a>
+    <a href="#skills" data-en="Skills" data-id="Keahlian">Skills</a>
+    <a href="#experience" data-en="Experience" data-id="Pengalaman">Experience</a>
+    <a href="#projects" data-en="Projects" data-id="Proyek">Projects</a>
+    <a href="#contact" data-en="Contact" data-id="Kontak">Contact</a>
+  </nav>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="languageToggle">ID</button>
-        <button class="icon-btn" id="themeToggle">☾</button>
+  <div class="nav-actions">
+    <button class="nav-btn" id="languageBtn" aria-label="Change language">EN / ID</button>
+    <button class="nav-btn" id="themeBtn" aria-label="Change theme">☀</button>
+  </div>
+
+</header>
+
+<main>
+
+<!-- HOME: ORIGINAL DESIGN -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="eyebrow"
+         data-en="WELCOME TO MY PORTFOLIO"
+         data-id="SELAMAT DATANG DI PORTFOLIO SAYA">
+      WELCOME TO MY PORTFOLIO
+    </div>
+
+    <h1>
+      <span data-en="Hi, I'm" data-id="Halo, Saya">Hi, I'm</span><br>
+      Galih Permata<br>
+      <span>Kesuma Ananda.</span>
+    </h1>
+
+    <div class="hero-role"
+         data-en="I'm a Telecommunication Engineering Graduate"
+         data-id="Saya Lulusan Teknik Telekomunikasi">
+      I'm a Telecommunication Engineering Graduate
+    </div>
+
+    <p class="hero-description"
+       data-en="Telecommunication Engineering graduate from Telkom University with a 3.82 GPA. Interested in telecommunications, network infrastructure, IoT, UI/UX design, and digital marketing. Experienced in developing an Android-based IoT project, designing user interfaces, and creating digital content. Passionate about technology, creative problem-solving, and developing impactful digital solutions."
+       data-id="Lulusan Teknik Telekomunikasi dari Telkom University dengan IPK 3,82. Memiliki ketertarikan pada telekomunikasi, infrastruktur jaringan, IoT, desain UI/UX, dan digital marketing. Berpengalaman mengembangkan proyek IoT berbasis Android, merancang antarmuka pengguna, dan membuat konten digital. Antusias terhadap teknologi, pemecahan masalah kreatif, dan pengembangan solusi digital yang berdampak.">
+      Telecommunication Engineering graduate from Telkom University with a 3.82 GPA. Interested in telecommunications, network infrastructure, IoT, UI/UX design, and digital marketing. Experienced in developing an Android-based IoT project, designing user interfaces, and creating digital content. Passionate about technology, creative problem-solving, and developing impactful digital solutions.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="primary-btn"
+         data-en="Explore My Work ↗"
+         data-id="Lihat Karya Saya ↗">
+        Explore My Work ↗
+      </a>
+
+      <a href="#contact" class="secondary-btn"
+         data-en="Get In Touch"
+         data-id="Hubungi Saya">
+        Get In Touch
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-visual">
+
+    <div class="photo-frame">
+      <img src="Galih.jpg" alt="Galih Permata"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+
+      <div class="photo-placeholder">
+        Your professional photo<br>Galih.jpg
+      </div>
+    </div>
+
+    <div class="interest-panel">
+
+      <div class="interest-heading">
+        <span data-en="Areas of Interest"
+              data-id="Bidang Minat">
+          Areas of Interest
+        </span>
+        <span class="interest-decoration">✳</span>
+      </div>
+
+      <div class="interest-list">
+
+        <div class="interest-item">
+          <span class="interest-icon">✦</span>
+          <span data-en="Digital Marketing & Creative"
+                data-id="Digital Marketing & Kreatif">
+            Digital Marketing & Creative
+          </span>
+        </div>
+
+        <div class="interest-item">
+          <span class="interest-icon">⌘</span>
+          <span data-en="IoT & Technical Systems"
+                data-id="IoT & Sistem Teknis">
+            IoT & Technical Systems
+          </span>
+        </div>
+
+        <div class="interest-item">
+          <span class="interest-icon">⌁</span>
+          <span data-en="Telecommunication & Network"
+                data-id="Telekomunikasi & Jaringan">
+            Telecommunication & Network
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="scroll-note">
+    <span class="scroll-line"></span>
+    SCROLL TO EXPLORE
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+
+  <div class="section-heading">
+    <div class="section-label"
+         data-en="GET TO KNOW ME"
+         data-id="KENALI SAYA">
+      GET TO KNOW ME
+    </div>
+
+    <h2 class="section-title"
+        data-en="About Me"
+        data-id="Tentang Saya">
+      About Me
+    </h2>
+
+    <p class="section-description"
+       data-en="A brief introduction to my background, academic journey, and professional interests."
+       data-id="Sekilas mengenai latar belakang, perjalanan akademik, dan bidang profesional yang saya minati.">
+      A brief introduction to my background, academic journey, and professional interests.
+    </p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-text">
+
+      <p
+        data-en="I am a Telecommunication Engineering graduate from Telkom University with a GPA of 3.82. Throughout my academic journey, I developed an interest in technology, communication systems, and digital innovation."
+        data-id="Saya merupakan lulusan S1 Teknik Telekomunikasi dari Telkom University dengan IPK 3,82. Selama menjalani perkuliahan, saya mengembangkan ketertarikan pada teknologi, sistem komunikasi, dan inovasi digital.">
+        I am a Telecommunication Engineering graduate from Telkom University with a GPA of 3.82. Throughout my academic journey, I developed an interest in technology, communication systems, and digital innovation.
+      </p>
+
+      <p
+        data-en="My experience includes laboratory assistance, telecommunications field activities, digital marketing, and creative content development. These experiences have helped me build technical, analytical, communication, and teamwork skills."
+        data-id="Pengalaman saya mencakup kegiatan asisten laboratorium, aktivitas lapangan telekomunikasi, digital marketing, serta pengembangan konten kreatif. Berbagai pengalaman tersebut membantu saya mengembangkan kemampuan teknis, analitis, komunikasi, dan kerja sama tim.">
+        My experience includes laboratory assistance, telecommunications field activities, digital marketing, and creative content development. These experiences have helped me build technical, analytical, communication, and teamwork skills.
+      </p>
+
+      <p
+        data-en="I enjoy learning new things, adapting to different environments, and working on projects that combine technology and creativity. I am open to opportunities across different fields where I can contribute and continue growing professionally."
+        data-id="Saya senang mempelajari hal baru, beradaptasi dengan lingkungan berbeda, serta mengerjakan proyek yang menggabungkan teknologi dan kreativitas. Saya terbuka terhadap peluang di berbagai bidang untuk berkontribusi dan terus berkembang secara profesional.">
+        I enjoy learning new things, adapting to different environments, and working on projects that combine technology and creativity. I am open to opportunities across different fields where I can contribute and continue growing professionally.
+      </p>
+
+    </div>
+
+    <div class="about-cards">
+
+      <div class="info-card">
+        <div class="info-card-icon">🎓</div>
+        <h3 data-en="Education" data-id="Pendidikan">Education</h3>
+        <p
+          data-en="Bachelor of Telecommunication Engineering — Telkom University"
+          data-id="S1 Teknik Telekomunikasi — Telkom University">
+          Bachelor of Telecommunication Engineering — Telkom University
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">🏅</div>
+        <h3 data-en="Achievement" data-id="Pencapaian">Achievement</h3>
+        <p
+          data-en="Cum Laude Graduate with a GPA of 3.82"
+          data-id="Lulus dengan predikat Cum Laude dan IPK 3,82">
+          Cum Laude Graduate with a GPA of 3.82
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">📄</div>
+        <h3 data-en="Publication" data-id="Publikasi">Publication</h3>
+        <p
+          data-en="IEEE Conference Publication — FORTEI-ICEE 2026"
+          data-id="Publikasi Konferensi IEEE — FORTEI-ICEE 2026">
+          IEEE Conference Publication — FORTEI-ICEE 2026
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">💡</div>
+        <h3 data-en="Interests" data-id="Minat">Interests</h3>
+        <p
+          data-en="Technology, IoT, networking, UI/UX, and digital creativity"
+          data-id="Teknologi, IoT, jaringan, UI/UX, dan kreativitas digital">
+          Technology, IoT, networking, UI/UX, and digital creativity
+        </p>
+      </div>
+
+      <div class="about-highlight">
+        <strong>3.82 / 4.00</strong>
+        <span data-en="Bachelor's Degree GPA — Telkom University"
+              data-id="IPK Sarjana — Telkom University">
+          Bachelor's Degree GPA — Telkom University
+        </span>
       </div>
 
     </div>
-  </header>
 
-  <main>
+  </div>
+</section>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
+<!-- SKILLS -->
 
-        <div>
-          <div class="eyebrow" data-en="Hello, I'm" data-id="Halo, saya">Hello, I'm</div>
+<section class="section" id="skills">
 
-          <h1>
-            Galih Permata<br>
-            <span>Kesuma Ananda.</span>
-          </h1>
-
-          <p class="hero-description"
-             data-en="A Telecommunication Engineering graduate with interests in networking, IoT systems, software development, and digital marketing. I enjoy combining technical knowledge with creative problem-solving to build meaningful solutions."
-             data-id="Lulusan Teknik Telekomunikasi yang memiliki minat di bidang jaringan, sistem IoT, pengembangan perangkat lunak, dan digital marketing. Saya senang menggabungkan pengetahuan teknis dengan pemecahan masalah kreatif untuk membangun solusi yang bermanfaat.">
-            A Telecommunication Engineering graduate with interests in networking, IoT systems, software development, and digital marketing. I enjoy combining technical knowledge with creative problem-solving to build meaningful solutions.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary"
-               data-en="Explore My Work ↗" data-id="Lihat Portofolio ↗">
-              Explore My Work ↗
-            </a>
-
-            <a href="CV-Galih-Permata-Kesuma-Ananda.pdf" class="btn btn-outline" download
-               data-en="Download CV ↓" data-id="Unduh CV ↓">
-              Download CV ↓
-            </a>
-          </div>
-
-          <div class="hero-facts">
-            <div class="fact">
-              <strong>3.82</strong>
-              <span data-en="GPA / 4.00" data-id="IPK / 4.00">GPA / 4.00</span>
-            </div>
-
-            <div class="fact">
-              <strong>2026</strong>
-              <span data-en="Graduate" data-id="Tahun Lulus">Graduate</span>
-            </div>
-
-            <div class="fact">
-              <strong>IEEE</strong>
-              <span data-en="Conference Publication" data-id="Publikasi Konferensi">Conference Publication</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-wrap">
-          <div class="profile-frame">
-            <img src="Galih.jpg" alt="Galih Permata Kesuma Ananda">
-          </div>
-
-          <div class="profile-note"
-               data-en="Telecommunication Engineering Graduate"
-               data-id="Lulusan Teknik Telekomunikasi">
-            Telecommunication Engineering Graduate
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow" data-en="Get to know me" data-id="Kenali saya">Get to know me</div>
-          <h2 data-en="About Me" data-id="Tentang Saya">About Me</h2>
-          <p data-en="A little introduction about my background, interests, and professional journey."
-             data-id="Sedikit pengenalan tentang latar belakang, minat, dan perjalanan profesional saya.">
-            A little introduction about my background, interests, and professional journey.
-          </p>
-        </div>
-
-        <div class="about-grid">
-
-          <div class="card about-text">
-            <p data-en="I am a graduate of Telecommunication Engineering from Telkom University with a strong interest in technology, networking, and digital innovation. During my studies, I developed technical skills through laboratory activities, practical projects, and an IoT-based final project."
-               data-id="Saya merupakan lulusan S1 Teknik Telekomunikasi dari Telkom University dengan minat yang kuat pada teknologi, jaringan, dan inovasi digital. Selama masa studi, saya mengembangkan keterampilan teknis melalui kegiatan laboratorium, proyek praktis, dan tugas akhir berbasis IoT.">
-              I am a graduate of Telecommunication Engineering from Telkom University with a strong interest in technology, networking, and digital innovation. During my studies, I developed technical skills through laboratory activities, practical projects, and an IoT-based final project.
-            </p>
-
-            <p data-en="I also gained professional experience in fiber optic network operations through an internship at PT PLN Icon Plus, as well as digital marketing and creative content experience. These experiences helped me develop adaptability, communication, teamwork, and problem-solving skills."
-               data-id="Saya juga memperoleh pengalaman profesional dalam operasional jaringan fiber optik melalui program magang di PT PLN Icon Plus, serta pengalaman di bidang digital marketing dan pembuatan konten kreatif. Pengalaman tersebut membantu saya mengembangkan kemampuan adaptasi, komunikasi, kerja sama tim, dan pemecahan masalah.">
-              I also gained professional experience in fiber optic network operations through an internship at PT PLN Icon Plus, as well as digital marketing and creative content experience. These experiences helped me develop adaptability, communication, teamwork, and problem-solving skills.
-            </p>
-          </div>
-
-          <div class="card highlight-list">
-
-            <div class="highlight">
-              <div class="highlight-icon">🎓</div>
-              <div>
-                <strong data-en="Education" data-id="Pendidikan">Education</strong>
-                <span>Telkom University – Telecommunication Engineering</span>
-              </div>
-            </div>
-
-            <div class="highlight">
-              <div class="highlight-icon">🏅</div>
-              <div>
-                <strong data-en="Academic Achievement" data-id="Prestasi Akademik">Academic Achievement</strong>
-                <span data-en="Cum Laude – GPA 3.82 / 4.00"
-                      data-id="Cum Laude – IPK 3,82 / 4,00">
-                  Cum Laude – GPA 3.82 / 4.00
-                </span>
-              </div>
-            </div>
-
-            <div class="highlight">
-              <div class="highlight-icon">📄</div>
-              <div>
-                <strong data-en="Publication" data-id="Publikasi">Publication</strong>
-                <span data-en="IEEE Conference Publication" data-id="Publikasi Konferensi IEEE">
-                  IEEE Conference Publication
-                </span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="interest-grid">
-
-          <div class="interest">
-            <div class="interest-icon">📡</div>
-            <h3>Telecommunication & Network</h3>
-            <p data-en="Fiber optics, networking, RF systems, and network troubleshooting."
-               data-id="Fiber optik, jaringan, sistem RF, dan troubleshooting jaringan.">
-              Fiber optics, networking, RF systems, and network troubleshooting.
-            </p>
-          </div>
-
-          <div class="interest">
-            <div class="interest-icon">⚙️</div>
-            <h3>IoT & Technical Systems</h3>
-            <p data-en="Embedded systems, microcontrollers, sensors, and system integration."
-               data-id="Sistem embedded, mikrokontroler, sensor, dan integrasi sistem.">
-              Embedded systems, microcontrollers, sensors, and system integration.
-            </p>
-          </div>
-
-          <div class="interest">
-            <div class="interest-icon">🎨</div>
-            <h3>Digital Marketing & Creative</h3>
-            <p data-en="Social media management, content creation, design, and digital communication."
-               data-id="Pengelolaan media sosial, pembuatan konten, desain, dan komunikasi digital.">
-              Social media management, content creation, design, and digital communication.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow" data-en="What I can do" data-id="Kemampuan saya">What I can do</div>
-          <h2 data-en="Skills & Technologies" data-id="Keahlian & Teknologi">Skills & Technologies</h2>
-          <p data-en="A combination of technical, software, and creative skills developed through education and professional experience."
-             data-id="Kombinasi keterampilan teknis, perangkat lunak, dan kreatif yang dikembangkan melalui pendidikan dan pengalaman profesional.">
-            A combination of technical, software, and creative skills developed through education and professional experience.
-          </p>
-        </div>
-
-        <div class="skills-grid">
-
-          <div class="card skill-card">
-            <h3>📡 Telecommunication & Networking</h3>
-            <div class="tags">
-              <span class="tag">Fiber Optic</span>
-              <span class="tag">Network Fundamentals</span>
-              <span class="tag">RF Engineering</span>
-              <span class="tag">Network Troubleshooting</span>
-              <span class="tag">Cisco Networking</span>
-              <span class="tag">Signal Processing</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>⚙️ IoT & Embedded Systems</h3>
-            <div class="tags">
-              <span class="tag">ESP32</span>
-              <span class="tag">Arduino</span>
-              <span class="tag">Firebase</span>
-              <span class="tag">Sensors</span>
-              <span class="tag">Microcontroller</span>
-              <span class="tag">System Integration</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>💻 Software Development & UI/UX</h3>
-            <div class="tags">
-              <span class="tag">Android Development</span>
-              <span class="tag">Java</span>
-              <span class="tag">UI/UX Design</span>
-              <span class="tag">Figma</span>
-              <span class="tag">HTML & CSS</span>
-              <span class="tag">Database Management</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>🎨 Digital Marketing & Creative</h3>
-            <div class="tags">
-              <span class="tag">Social Media Management</span>
-              <span class="tag">Content Creation</span>
-              <span class="tag">Canva Design</span>
-              <span class="tag">WordPress</span>
-              <span class="tag">Product Photography</span>
-              <span class="tag">Digital Communication</span>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="card tools-card">
-          <h3 data-en="Tools & Technologies" data-id="Tools & Teknologi">Tools & Technologies</h3>
-          <div class="tags">
-            <span class="tag">Android Studio</span>
-            <span class="tag">Arduino IDE</span>
-            <span class="tag">Figma</span>
-            <span class="tag">Canva</span>
-            <span class="tag">WordPress</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">Visual Studio Code</span>
-            <span class="tag">Microsoft Office</span>
-            <span class="tag">Cisco Packet Tracer</span>
-            <span class="tag">MATLAB</span>
-            <span class="tag">CST Studio Suite</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow" data-en="My journey" data-id="Perjalanan saya">My journey</div>
-          <h2 data-en="Experience" data-id="Pengalaman">Experience</h2>
-          <p data-en="Professional, organizational, and academic experiences that have shaped my skills."
-             data-id="Pengalaman profesional, organisasi, dan akademik yang membentuk keterampilan saya.">
-            Professional, organizational, and academic experiences that have shaped my skills.
-          </p>
-        </div>
-
-        <div class="timeline">
-
-          <!-- ASMI -->
-          <article class="timeline-item">
-            <div class="timeline-date">Aug 2026 – Nov 2026</div>
-            <div class="timeline-content">
-              <h3 data-en="Digital Marketing" data-id="Digital Marketing">Digital Marketing</h3>
-              <div class="timeline-company">PT Anugrah Sukses Metal Indonesia (ASMI)</div>
-              <ul>
-                <li data-en="Managed company social media accounts and supported digital marketing activities."
-                    data-id="Mengelola akun media sosial perusahaan dan mendukung aktivitas digital marketing.">
-                  Managed company social media accounts and supported digital marketing activities.
-                </li>
-                <li data-en="Managed and updated the company website using WordPress."
-                    data-id="Mengelola dan memperbarui website perusahaan menggunakan WordPress.">
-                  Managed and updated the company website using WordPress.
-                </li>
-                <li data-en="Created promotional designs, product photography, and video content."
-                    data-id="Membuat desain promosi, foto produk, dan konten video.">
-                  Created promotional designs, product photography, and video content.
-                </li>
-                <li data-en="Coordinated marketing communication and supported promotional needs."
-                    data-id="Mengoordinasikan komunikasi pemasaran dan mendukung kebutuhan promosi.">
-                  Coordinated marketing communication and supported promotional needs.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- PLN ICON PLUS -->
-          <article class="timeline-item">
-            <div class="timeline-date">Jul 2025 – Aug 2025</div>
-            <div class="timeline-content">
-              <h3 data-en="Internship – Telecommunication Network Operations"
-                  data-id="Magang – Operasional Jaringan Telekomunikasi">
-                Internship – Telecommunication Network Operations
-              </h3>
-
-              <div class="timeline-company">
-                PT PLN Icon Plus – SBU Regional Jakarta & Banten
-              </div>
-
-              <ul>
-                <li data-en="Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects."
-                    data-id="Mengelola izin kerja harian melalui sistem Inspekta dan mendigitalisasi laporan Preventive Maintenance untuk proyek regional.">
-                  Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects.
-                </li>
-
-                <li data-en="Assisted with fiber optic splicing and Joint Box configuration alongside the UGC team during network recovery in Pamulang–Jombang."
-                    data-id="Membantu penyambungan (splicing) serat optik dan konfigurasi Joint Box bersama tim UGC saat pemulihan jaringan di Pamulang–Jombang.">
-                  Assisted with fiber optic splicing and Joint Box configuration alongside the UGC team during network recovery in Pamulang–Jombang.
-                </li>
-
-                <li data-en="Installed Fiber Access Terminal (FAT) 1:8 to expand customer access and documented ADSS cable anomalies during field patrols."
-                    data-id="Memasang Fiber Access Terminal (FAT) 1:8 untuk perluasan akses pelanggan dan mendokumentasikan anomali kabel ADSS saat patroli lapangan.">
-                  Installed Fiber Access Terminal (FAT) 1:8 to expand customer access and documented ADSS cable anomalies during field patrols.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- MARKETING YOUTUBE -->
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2023 – Dec 2023</div>
-            <div class="timeline-content">
-              <h3>Marketing – YouTube FGD</h3>
-              <div class="timeline-company">Telkom University</div>
-              <ul>
-                <li data-en="Facilitated brainstorming discussions and content planning with talent."
-                    data-id="Memfasilitasi diskusi brainstorming dan perencanaan konten bersama talent.">
-                  Facilitated brainstorming discussions and content planning with talent.
-                </li>
-                <li data-en="Prepared content plans and calendars based on trends and audience preferences."
-                    data-id="Menyusun rencana dan kalender konten berdasarkan tren dan preferensi audiens.">
-                  Prepared content plans and calendars based on trends and audience preferences.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- MARKETING INSTAGRAM -->
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2024 – Dec 2024</div>
-            <div class="timeline-content">
-              <h3>Marketing – Instagram Live FGD</h3>
-              <div class="timeline-company">Telkom University</div>
-              <ul>
-                <li data-en="Planned live session calendars, topics, scripts, and interview questions."
-                    data-id="Merencanakan kalender sesi live, topik, naskah, dan pertanyaan wawancara.">
-                  Planned live session calendars, topics, scripts, and interview questions.
-                </li>
-                <li data-en="Coordinated speakers and supported production through the execution of live sessions."
-                    data-id="Mengoordinasikan narasumber serta mendukung produksi hingga pelaksanaan.">
-                  Coordinated speakers and supported production through the execution of live sessions.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- TREASURER -->
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2025 – Dec 2025</div>
-            <div class="timeline-content">
-              <h3 data-en="Treasurer – Marketing" data-id="Bendahara – Marketing">Treasurer – Marketing</h3>
-              <div class="timeline-company">Telkom University</div>
-              <ul>
-                <li data-en="Managed operational income and expenses, financial reports, and talent honorarium administration for promotional activities."
-                    data-id="Mengelola pemasukan dan pengeluaran operasional, pelaporan keuangan, dan administrasi honorarium talent untuk kegiatan promosi.">
-                  Managed operational income and expenses, financial reports, and talent honorarium administration for promotional activities.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- LAB ASSISTANT -->
-          <article class="timeline-item">
-            <div class="timeline-date" data-en="During University" data-id="Selama Kuliah">During University</div>
-            <div class="timeline-content">
-              <h3 data-en="Laboratory & Teaching Assistant" data-id="Asisten Laboratorium & Praktikum">
-                Laboratory & Teaching Assistant
-              </h3>
-              <div class="timeline-company">Telkom University – Telecommunication Engineering</div>
-
-              <ul>
-                <li data-en="Supported laboratory sessions, practical activities, and student learning."
-                    data-id="Mendukung kegiatan laboratorium, praktikum, dan proses pembelajaran mahasiswa.">
-                  Supported laboratory sessions, practical activities, and student learning.
-                </li>
-                <li data-en="Assisted in practical sessions for the following subjects:"
-                    data-id="Membantu kegiatan praktikum pada mata kuliah berikut:">
-                  Assisted in practical sessions for the following subjects:
-                </li>
-              </ul>
-
-              <div class="tags" style="margin-top:13px">
-                <span class="tag">Basic Physics Laboratory</span>
-                <span class="tag">Algorithms and Programming</span>
-                <span class="tag">Data Security and Blockchain</span>
-                <span class="tag">Communication Systems</span>
-                <span class="tag">Network and Traffic</span>
-                <span class="tag">Electronics</span>
-                <span class="tag">Computer Networks and Data Communication</span>
-                <span class="tag">Radio Frequency Electronics</span>
-                <span class="tag">Antenna Technology</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow" data-en="Selected works" data-id="Karya pilihan">Selected works</div>
-          <h2 data-en="Projects & Portfolio" data-id="Proyek & Portofolio">Projects & Portfolio</h2>
-          <p data-en="A selection of technical projects, publications, and creative work."
-             data-id="Pilihan proyek teknis, publikasi, dan karya kreatif saya.">
-            A selection of technical projects, publications, and creative work.
-          </p>
-        </div>
-
-        <div class="project-grid">
-
-          <!-- SMART PARKING -->
-          <article class="project-card">
-            <div class="project-image">
-              <img src="smart-parking.jpeg" alt="Smart Rotary Parking IoT project">
-            </div>
-
-            <div class="project-body">
-              <div class="project-type">IoT · Android · Firebase</div>
-
-              <h3 data-en="Smart Rotary Parking Based on IoT and Android"
-                  data-id="Smart Rotary Parking Berbasis IoT dan Android">
-                Smart Rotary Parking Based on IoT and Android
-              </h3>
-
-              <p data-en="Developed an IoT-based rotary parking prototype integrated with an Android application, ESP32, Firebase Realtime Database, QR Code Scanner, ultrasonic sensors, and a stepper motor."
-                 data-id="Mengembangkan prototipe rotary parking berbasis IoT yang terintegrasi dengan aplikasi Android, ESP32, Firebase Realtime Database, QR Code Scanner, sensor ultrasonik, dan motor stepper.">
-                Developed an IoT-based rotary parking prototype integrated with an Android application, ESP32, Firebase Realtime Database, QR Code Scanner, ultrasonic sensors, and a stepper motor.
-              </p>
-
-              <a class="project-link" href="#contact"
-                 data-en="Discuss Project ↗" data-id="Diskusikan Proyek ↗">
-                Discuss Project ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- IEEE PUBLICATION -->
-          <article class="project-card">
-            <div class="project-image">
-              <img src="ieee-paper.png" alt="IEEE conference publication">
-            </div>
-
-            <div class="project-body">
-              <div class="project-type">Research · IEEE Publication</div>
-
-              <h3 data-en="IEEE Conference Publication"
-                  data-id="Publikasi Konferensi IEEE">
-                IEEE Conference Publication
-              </h3>
-
-              <p data-en="Published research on the implementation of an Android application for an IoT-based Smart Rotary Parking System using Firebase Realtime Database and QR Code."
-                 data-id="Publikasi penelitian mengenai implementasi aplikasi Android untuk sistem Smart Rotary Parking berbasis IoT menggunakan Firebase Realtime Database dan QR Code.">
-                Published research on the implementation of an Android application for an IoT-based Smart Rotary Parking System using Firebase Realtime Database and QR Code.
-              </p>
-
-              <a class="project-link"
-                 href="https://ieeexplore.ieee.org/document/11792184"
-                 target="_blank" rel="noopener"
-                 data-en="View IEEE Publication ↗" data-id="Lihat Publikasi IEEE ↗">
-                View IEEE Publication ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- PLN ICON PLUS INTERNSHIP -->
-          <article class="project-card">
-            <div class="project-image">
-              <img src="pln-internship.jpeg" alt="PT PLN Icon Plus internship">
-            </div>
-
-            <div class="project-body">
-              <div class="project-type">Internship · Fiber Optic Network</div>
-
-              <h3 data-en="PT PLN Icon Plus Internship"
-                  data-id="Magang PT PLN Icon Plus">
-                PT PLN Icon Plus Internship
-              </h3>
-
-              <p data-en="Field experience in telecommunication network operations, fiber optic splicing, Joint Box configuration, FAT installation, and Preventive Maintenance documentation at SBU Regional Jakarta & Banten."
-                 data-id="Pengalaman lapangan dalam operasional jaringan telekomunikasi, splicing fiber optik, konfigurasi Joint Box, pemasangan FAT, dan dokumentasi Preventive Maintenance di SBU Regional Jakarta & Banten.">
-                Field experience in telecommunication network operations, fiber optic splicing, Joint Box configuration, FAT installation, and Preventive Maintenance documentation at SBU Regional Jakarta & Banten.
-              </p>
-
-              <a class="project-link" href="#contact"
-                 data-en="More Information ↗" data-id="Informasi Lebih Lanjut ↗">
-                More Information ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- CREATIVE WORK -->
-          <article class="project-card">
-            <div class="project-image">
-              <img src="creative-work.png" alt="Digital marketing and creative content">
-            </div>
-
-            <div class="project-body">
-              <div class="project-type">Digital Marketing · Creative</div>
-
-              <h3 data-en="Digital Marketing & Creative Content"
-                  data-id="Digital Marketing & Konten Kreatif">
-                Digital Marketing & Creative Content
-              </h3>
-
-              <p data-en="A collection of creative work including social media content, promotional designs, product photography, and digital marketing materials."
-                 data-id="Kumpulan karya kreatif yang mencakup konten media sosial, desain promosi, fotografi produk, dan materi digital marketing.">
-                A collection of creative work including social media content, promotional designs, product photography, and digital marketing materials.
-              </p>
-
-              <a class="project-link" href="#contact"
-                 data-en="View More ↗" data-id="Lihat Lebih Lanjut ↗">
-                View More ↗
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="container">
-
-        <div class="contact-box">
-
-          <div>
-            <div class="eyebrow" style="color:#8fb0ff"
-                 data-en="Let's connect" data-id="Mari terhubung">
-              Let's connect
-            </div>
-
-            <h2 data-en="Have a project or opportunity in mind?"
-                data-id="Punya proyek atau peluang kerja sama?">
-              Have a project or opportunity in mind?
-            </h2>
-
-            <p data-en="Feel free to reach out. I'm open to professional opportunities, collaboration, and new experiences."
-               data-id="Jangan ragu untuk menghubungi saya. Saya terbuka terhadap peluang profesional, kolaborasi, dan pengalaman baru.">
-              Feel free to reach out. I'm open to professional opportunities, collaboration, and new experiences.
-            </p>
-          </div>
-
-          <div class="contact-links">
-
-            <!-- GANTI EMAIL INI DENGAN EMAIL AKTIF -->
-            <a href="mailto:your.email@example.com">
-              <span>Email</span>
-              <span>↗</span>
-            </a>
-
-            <a href="https://wa.me/6289643755152" target="_blank" rel="noopener">
-              <span>WhatsApp</span>
-              <span>↗</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/galih-permata/"
-               target="_blank" rel="noopener">
-              <span>LinkedIn</span>
-              <span>↗</span>
-            </a>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      © <span id="year"></span> Galih Permata Kesuma Ananda. All rights reserved.
+  <div class="section-heading">
+    <div class="section-label"
+         data-en="WHAT I CAN DO"
+         data-id="KEMAMPUAN SAYA">
+      WHAT I CAN DO
     </div>
-  </footer>
 
-  <!-- JAVASCRIPT -->
-  <script>
-    const body = document.body;
-    const languageToggle = document.getElementById("languageToggle");
-    const themeToggle = document.getElementById("themeToggle");
+    <h2 class="section-title"
+        data-en="Skills & Expertise"
+        data-id="Keahlian & Kompetensi">
+      Skills & Expertise
+    </h2>
 
-    let currentLanguage = localStorage.getItem("galih-language") || "en";
-    let currentTheme = localStorage.getItem("galih-theme") || "light";
+    <p class="section-description"
+       data-en="A combination of technical knowledge, digital skills, and creative capabilities developed through academic projects and professional experiences."
+       data-id="Kombinasi pengetahuan teknis, keterampilan digital, dan kemampuan kreatif yang dikembangkan melalui proyek akademik serta pengalaman profesional.">
+      A combination of technical knowledge, digital skills, and creative capabilities developed through academic projects and professional experiences.
+    </p>
+  </div>
 
-    // LANGUAGE
-    function updateLanguage(language) {
-      currentLanguage = language;
-      document.documentElement.lang = language;
+  <div class="skills-grid">
 
-      document.querySelectorAll("[data-en][data-id]").forEach(element => {
-        element.textContent = element.getAttribute("data-" + language);
-      });
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon">⌁</div>
+        <h3 data-en="Telecommunication & Networking"
+            data-id="Telekomunikasi & Jaringan">
+          Telecommunication & Networking
+        </h3>
+      </div>
 
-      languageToggle.textContent = language === "en" ? "ID" : "EN";
+      <p
+        data-en="Knowledge of communication systems, network infrastructure, fiber optic fundamentals, and network troubleshooting."
+        data-id="Memahami sistem komunikasi, infrastruktur jaringan, dasar-dasar fiber optik, dan troubleshooting jaringan.">
+        Knowledge of communication systems, network infrastructure, fiber optic fundamentals, and network troubleshooting.
+      </p>
 
-      localStorage.setItem("galih-language", language);
+      <div class="skill-tags">
+        <span>Fiber Optic</span>
+        <span>Computer Networks</span>
+        <span>Network Troubleshooting</span>
+        <span>RF Fundamentals</span>
+        <span>Telecommunication Systems</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon">⌘</div>
+        <h3 data-en="IoT & Embedded Systems"
+            data-id="IoT & Sistem Embedded">
+          IoT & Embedded Systems
+        </h3>
+      </div>
+
+      <p
+        data-en="Experience developing an IoT-based system involving microcontrollers, sensors, actuators, and cloud database integration."
+        data-id="Berpengalaman mengembangkan sistem berbasis IoT yang melibatkan mikrokontroler, sensor, aktuator, dan integrasi database cloud.">
+        Experience developing an IoT-based system involving microcontrollers, sensors, actuators, and cloud database integration.
+      </p>
+
+      <div class="skill-tags">
+        <span>ESP32</span>
+        <span>Arduino</span>
+        <span>Firebase</span>
+        <span>QR Code</span>
+        <span>Ultrasonic Sensor</span>
+        <span>Stepper Motor</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon">◈</div>
+        <h3 data-en="Software Development & UI/UX"
+            data-id="Pengembangan Software & UI/UX">
+          Software Development & UI/UX
+        </h3>
+      </div>
+
+      <p
+        data-en="Developing Android application interfaces, designing user flows, and integrating application features with database services."
+        data-id="Mengembangkan antarmuka aplikasi Android, merancang alur pengguna, serta mengintegrasikan fitur aplikasi dengan layanan database.">
+        Developing Android application interfaces, designing user flows, and integrating application features with database services.
+      </p>
+
+      <div class="skill-tags">
+        <span>Android Studio</span>
+        <span>Java</span>
+        <span>Firebase Realtime Database</span>
+        <span>UI/UX Design</span>
+        <span>Figma</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon">✦</div>
+        <h3 data-en="Digital Marketing & Creative"
+            data-id="Digital Marketing & Kreatif">
+          Digital Marketing & Creative
+        </h3>
+      </div>
+
+      <p
+        data-en="Experience in social media management, content planning, promotional design, website management, and digital communication."
+        data-id="Berpengalaman dalam pengelolaan media sosial, perencanaan konten, desain promosi, pengelolaan website, dan komunikasi digital.">
+        Experience in social media management, content planning, promotional design, website management, and digital communication.
+      </p>
+
+      <div class="skill-tags">
+        <span>Social Media</span>
+        <span>Content Planning</span>
+        <span>Canva</span>
+        <span>WordPress</span>
+        <span>Photo & Video Content</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tools-area">
+    <h3 class="tools-title"
+        data-en="Tools & Technologies"
+        data-id="Tools & Teknologi">
+      Tools & Technologies
+    </h3>
+
+    <div class="tools-list">
+      <span class="tool-item">Android Studio</span>
+      <span class="tool-item">Arduino IDE</span>
+      <span class="tool-item">Figma</span>
+      <span class="tool-item">Canva</span>
+      <span class="tool-item">WordPress</span>
+      <span class="tool-item">GitHub</span>
+      <span class="tool-item">Visual Studio Code</span>
+      <span class="tool-item">Microsoft Office</span>
+      <span class="tool-item">Cisco Packet Tracer</span>
+      <span class="tool-item">MATLAB</span>
+      <span class="tool-item">CST Studio Suite</span>
+      <span class="tool-item">Firebase</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="section experience-section" id="experience">
+
+  <div class="section-heading">
+    <div class="section-label"
+         data-en="MY JOURNEY"
+         data-id="PERJALANAN SAYA">
+      MY JOURNEY
+    </div>
+
+    <h2 class="section-title"
+        data-en="Experience"
+        data-id="Pengalaman">
+      Experience
+    </h2>
+
+    <p class="section-description"
+       data-en="Professional, organizational, and academic experiences that have shaped my skills and perspective."
+       data-id="Pengalaman profesional, organisasi, dan akademik yang membentuk kemampuan serta perspektif saya.">
+      Professional, organizational, and academic experiences that have shaped my skills and perspective.
+    </p>
+  </div>
+
+  <div class="experience-list">
+
+    <!-- ASMI -->
+
+    <div class="experience-item">
+      <div class="experience-dot"></div>
+
+      <div class="experience-card">
+
+        <div class="experience-meta">
+          <span class="experience-date">AUG 2026 – NOV 2026</span>
+          <span class="experience-type"
+                data-en="Professional Experience"
+                data-id="Pengalaman Kerja">
+            Professional Experience
+          </span>
+        </div>
+
+        <h3 data-en="Digital Marketing"
+            data-id="Digital Marketing">
+          Digital Marketing
+        </h3>
+
+        <div class="experience-company">
+          PT Anugrah Sukses Metal Indonesia (ASMI)
+        </div>
+
+        <ul>
+          <li
+            data-en="Managed company social media accounts and supported the development of digital marketing activities."
+            data-id="Mengelola akun media sosial perusahaan dan mendukung pengembangan aktivitas digital marketing.">
+            Managed company social media accounts and supported the development of digital marketing activities.
+          </li>
+
+          <li
+            data-en="Managed and updated the company website using WordPress."
+            data-id="Mengelola dan memperbarui website perusahaan menggunakan WordPress.">
+            Managed and updated the company website using WordPress.
+          </li>
+
+          <li
+            data-en="Created promotional posters, visual designs, and product photo and video content."
+            data-id="Membuat poster promosi, desain visual, serta konten foto dan video produk.">
+            Created promotional posters, visual designs, and product photo and video content.
+          </li>
+
+          <li
+            data-en="Handled marketing communication and supported various promotional requirements."
+            data-id="Menangani komunikasi pemasaran dan mendukung berbagai kebutuhan promosi.">
+            Handled marketing communication and supported various promotional requirements.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- PLN ICON PLUS -->
+
+    <div class="experience-item">
+      <div class="experience-dot"></div>
+
+      <div class="experience-card">
+
+        <div class="experience-meta">
+          <span class="experience-date">JUL 2025 – AUG 2025</span>
+          <span class="experience-type"
+                data-en="Internship"
+                data-id="Magang">
+            Internship
+          </span>
+        </div>
+
+        <h3 data-en="Telecommunication Internship"
+            data-id="Magang Telekomunikasi">
+          Telecommunication Internship
+        </h3>
+
+        <div class="experience-company">
+          PT PLN Icon Plus – SBU Regional Jakarta & Banten
+        </div>
+
+        <ul>
+          <li
+            data-en="Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects."
+            data-id="Mengelola izin kerja harian melalui sistem Inspekta dan mendigitalisasi laporan Preventive Maintenance untuk proyek regional.">
+            Managed daily work permits through the Inspekta system and digitized Preventive Maintenance reports for regional projects.
+          </li>
+
+          <li
+            data-en="Assisted fiber optic splicing and Joint Box configuration with the UGC team during network recovery activities in Pamulang–Jombang."
+            data-id="Membantu penyambungan (splicing) serat optik dan konfigurasi Joint Box bersama tim UGC saat pemulihan jaringan di Pamulang–Jombang.">
+            Assisted fiber optic splicing and Joint Box configuration with the UGC team during network recovery activities in Pamulang–Jombang.
+          </li>
+
+          <li
+            data-en="Installed Fiber Access Terminal (FAT) 1:8 for customer access expansion and documented ADSS cable anomalies during field patrols."
+            data-id="Memasang Fiber Access Terminal (FAT) 1:8 untuk perluasan akses pelanggan dan mendokumentasikan anomali kabel ADSS saat patroli lapangan.">
+            Installed Fiber Access Terminal (FAT) 1:8 for customer access expansion and documented ADSS cable anomalies during field patrols.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- MARKETING YOUTUBE -->
+
+    <div class="experience-item">
+      <div class="experience-dot"></div>
+
+      <div class="experience-card">
+
+        <div class="experience-meta">
+          <span class="experience-date">JAN 2023 – DEC 2023</span>
+          <span class="experience-type"
+                data-en="Organizational Experience"
+                data-id="Pengalaman Organisasi">
+            Organizational Experience
+          </span>
+        </div>
+
+        <h3>Marketing – YouTube FGD</h3>
+
+        <div class="experience-company">
+          Telkom University
+        </div>
+
+        <ul>
+          <li
+            data-en="Facilitated brainstorming discussions and content planning with talents."
+            data-id="Memfasilitasi diskusi brainstorming dan perencanaan konten bersama talent.">
+            Facilitated brainstorming discussions and content planning with talents.
+          </li>
+
+          <li
+            data-en="Developed content plans and calendars based on trends and audience preferences."
+            data-id="Menyusun rencana dan kalender konten berdasarkan tren dan preferensi audiens.">
+            Developed content plans and calendars based on trends and audience preferences.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- MARKETING INSTAGRAM LIVE -->
+
+    <div class="experience-item">
+      <div class="experience-dot"></div>
+
+      <div class="experience-card">
+
+        <div class="experience-meta">
+          <span class="experience-date">JAN 2024 – DEC 2024</span>
+          <span class="experience-type"
+                data-en="Organizational Experience"
+                data-id="Pengalaman Organisasi">
+            Organizational Experience
+          </span>
+        </div>
+
+        <h3>Marketing – Instagram Live FGD</h3>
+
+        <div class="experience-company">
+          Telkom University
+        </div>
+
+        <ul>
+          <li
+            data-en="Planned live session calendars, topics, scripts, and interview questions."
+            data-id="Merencanakan kalender sesi live, topik, naskah, dan pertanyaan wawancara.">
+            Planned live session calendars, topics, scripts, and interview questions.
+          </li>
+
+          <li
+            data-en="Coordinated speakers and supported production activities through the live session."
+            data-id="Mengoordinasikan narasumber serta mendukung produksi hingga pelaksanaan.">
+            Coordinated speakers and supported production activities through the live session.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- MARKETING TREASURER -->
+
+    <div class="experience-item">
+      <div class="experience-dot"></div>
+
+      <div class="experience-card">
+
+        <div class="experience-meta">
+          <span class="experience-date">JAN 2025 – DEC 2025</span>
+          <span class="experience-type"
+                data-en="Organizational Experience"
+                data-id="Pengalaman Organisasi">
+            Organizational Experience
+          </span>
+        </div>
+
+        <h3 data-en="Treasurer – Marketing"
+            data-id="Bendahara – Marketing">
+          Treasurer – Marketing
+        </h3>
+
+        <div class="experience-company">
+          Telkom University
+        </div>
+
+        <ul>
+          <li
+            data-en="Managed operational income and expenses, financial reporting, and financial administration."
+            data-id="Mengelola pemasukan dan pengeluaran operasional, pelaporan keuangan, serta administrasi keuangan.">
+            Managed operational income and expenses, financial reporting, and financial administration.
+          </li>
+
+          <li
+            data-en="Handled talent honorarium administration for promotional activities."
+            data-id="Mengelola administrasi honorarium talent untuk kegiatan promosi.">
+            Handled talent honorarium administration for promotional activities.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- LAB ASSISTANT -->
+
+    <div class="experience-item">
+      <div class="experience-dot"></div>
+
+      <div class="experience-card">
+
+        <div class="experience-meta">
+          <span class="experience-date"
+                data-en="ACADEMIC EXPERIENCE"
+                data-id="PENGALAMAN AKADEMIK">
+            ACADEMIC EXPERIENCE
+          </span>
+          <span class="experience-type"
+                data-en="Teaching & Laboratory"
+                data-id="Asisten Laboratorium & Praktikum">
+            Teaching & Laboratory
+          </span>
+        </div>
+
+        <h3 data-en="Laboratory & Teaching Assistant"
+            data-id="Asisten Laboratorium & Praktikum">
+          Laboratory & Teaching Assistant
+        </h3>
+
+        <div class="experience-company">
+          Telkom University
+        </div>
+
+        <ul>
+          <li data-en="Basic Physics Laboratory"
+              data-id="Asisten Laboratorium Fisika Dasar">
+            Basic Physics Laboratory
+          </li>
+
+          <li data-en="Algorithms and Programming"
+              data-id="Asisten Praktikum Algoritma dan Pemrograman">
+            Algorithms and Programming
+          </li>
+
+          <li data-en="Data Security and Blockchain"
+              data-id="Asisten Praktikum Keamanan Data dan Blockchain">
+            Data Security and Blockchain
+          </li>
+
+          <li data-en="Communication Systems"
+              data-id="Asisten Praktikum Sistem Komunikasi">
+            Communication Systems
+          </li>
+
+          <li data-en="Network and Traffic"
+              data-id="Asisten Praktikum Jaringan dan Trafik">
+            Network and Traffic
+          </li>
+
+          <li data-en="Electronics"
+              data-id="Asisten Praktikum Elektronika">
+            Electronics
+          </li>
+
+          <li data-en="Computer Networks and Data Communication"
+              data-id="Asisten Praktikum Jaringan Komputer dan Komunikasi Data">
+            Computer Networks and Data Communication
+          </li>
+
+          <li data-en="Radio Frequency Electronics"
+              data-id="Asisten Praktikum Elektronika Frekuensi Radio">
+            Radio Frequency Electronics
+          </li>
+
+          <li data-en="Antenna Technology"
+              data-id="Asisten Praktikum Teknologi Antena">
+            Antenna Technology
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section projects-section" id="projects">
+
+  <div class="section-heading">
+    <div class="section-label"
+         data-en="SELECTED WORK"
+         data-id="KARYA PILIHAN">
+      SELECTED WORK
+    </div>
+
+    <h2 class="section-title"
+        data-en="Projects & Portfolio"
+        data-id="Proyek & Portofolio">
+      Projects & Portfolio
+    </h2>
+
+    <p class="section-description"
+       data-en="A selection of academic projects, professional experiences, publications, and creative work."
+       data-id="Pilihan proyek akademik, pengalaman profesional, publikasi, dan karya kreatif.">
+      A selection of academic projects, professional experiences, publications, and creative work.
+    </p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- SMART PARKING -->
+
+    <article class="project-card">
+
+      <div class="project-image">
+        <img src="smart-parking.jpeg"
+             alt="Smart Rotary Parking IoT Project"
+             loading="lazy">
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category"
+             data-en="IoT & Android Application"
+             data-id="Aplikasi IoT & Android">
+          IoT & Android Application
+        </div>
+
+        <h3 data-en="Smart Rotary Parking Based on IoT and Android"
+            data-id="Smart Rotary Parking Berbasis IoT dan Android">
+          Smart Rotary Parking Based on IoT and Android
+        </h3>
+
+        <p
+          data-en="Developed an IoT-based rotary parking prototype integrated with an Android application and Firebase Realtime Database. The system uses QR code access, ESP32, ultrasonic sensors, and a rotary parking mechanism."
+          data-id="Mengembangkan prototipe rotary parking berbasis IoT yang terintegrasi dengan aplikasi Android dan Firebase Realtime Database. Sistem menggunakan akses QR Code, ESP32, sensor ultrasonik, dan mekanisme parkir rotary.">
+          Developed an IoT-based rotary parking prototype integrated with an Android application and Firebase Realtime Database. The system uses QR code access, ESP32, ultrasonic sensors, and a rotary parking mechanism.
+        </p>
+
+        <div class="project-tags">
+          <span>Android Studio</span>
+          <span>Firebase</span>
+          <span>ESP32</span>
+          <span>QR Code</span>
+          <span>IoT</span>
+        </div>
+
+        <a href="https://github.com/galihpermatakesuma-jpg"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project-link"
+           data-en="View Related Work ↗"
+           data-id="Lihat Karya Terkait ↗">
+          View Related Work ↗
+        </a>
+
+      </div>
+    </article>
+
+    <!-- IEEE PUBLICATION -->
+
+    <article class="project-card">
+
+      <div class="project-image">
+        <img src="ieee-paper.png"
+             alt="IEEE Conference Publication"
+             loading="lazy">
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category"
+             data-en="Research & Publication"
+             data-id="Penelitian & Publikasi">
+          Research & Publication
+        </div>
+
+        <h3 data-en="IEEE Conference Publication"
+            data-id="Publikasi Konferensi IEEE">
+          IEEE Conference Publication
+        </h3>
+
+        <p
+          data-en="Published conference paper titled Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code at FORTEI-ICEE 2026."
+          data-id="Publikasi paper konferensi berjudul Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code pada FORTEI-ICEE 2026.">
+          Published conference paper titled Implementation of an Android Application for an IoT-Based Smart Rotary Parking System Using Firebase Realtime Database and QR Code at FORTEI-ICEE 2026.
+        </p>
+
+        <div class="project-tags">
+          <span>IEEE</span>
+          <span>Research</span>
+          <span>Android</span>
+          <span>Firebase</span>
+        </div>
+
+        <a href="https://ieeexplore.ieee.org/document/11792184"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project-link"
+           data-en="View IEEE Publication ↗"
+           data-id="Lihat Publikasi IEEE ↗">
+          View IEEE Publication ↗
+        </a>
+
+      </div>
+    </article>
+
+    <!-- PLN INTERNSHIP -->
+
+    <article class="project-card">
+
+      <div class="project-image">
+        <img src="pln-internship.jpeg"
+             alt="PT PLN Icon Plus Internship"
+             loading="lazy">
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category"
+             data-en="Professional Experience"
+             data-id="Pengalaman Profesional">
+          Professional Experience
+        </div>
+
+        <h3 data-en="PT PLN Icon Plus Internship"
+            data-id="Magang PT PLN Icon Plus">
+          PT PLN Icon Plus Internship
+        </h3>
+
+        <p
+          data-en="Telecommunication internship experience involving fiber optic activities, network maintenance documentation, work permit administration, and field network inspection."
+          data-id="Pengalaman magang telekomunikasi yang mencakup kegiatan fiber optik, dokumentasi pemeliharaan jaringan, administrasi izin kerja, dan pemeriksaan jaringan di lapangan.">
+          Telecommunication internship experience involving fiber optic activities, network maintenance documentation, work permit administration, and field network inspection.
+        </p>
+
+        <div class="project-tags">
+          <span>Fiber Optic</span>
+          <span>Network</span>
+          <span>Inspekta</span>
+          <span>Field Work</span>
+        </div>
+
+        <a href="#experience"
+           class="project-link"
+           data-en="View Experience ↗"
+           data-id="Lihat Pengalaman ↗">
+          View Experience ↗
+        </a>
+
+      </div>
+    </article>
+
+    <!-- CREATIVE WORK -->
+
+    <article class="project-card">
+
+      <div class="project-image">
+        <img src="creative-work.png"
+             alt="Digital Marketing and Creative Work"
+             loading="lazy">
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category"
+             data-en="Digital Marketing & Creative"
+             data-id="Digital Marketing & Kreatif">
+          Digital Marketing & Creative
+        </div>
+
+        <h3 data-en="Digital Marketing & Creative Content"
+            data-id="Digital Marketing & Konten Kreatif">
+          Digital Marketing & Creative Content
+        </h3>
+
+        <p
+          data-en="A collection of creative work including promotional designs, social media content, visual materials, and digital marketing activities."
+          data-id="Kumpulan karya kreatif yang mencakup desain promosi, konten media sosial, materi visual, dan aktivitas digital marketing.">
+          A collection of creative work including promotional designs, social media content, visual materials, and digital marketing activities.
+        </p>
+
+        <div class="project-tags">
+          <span>Canva</span>
+          <span>Social Media</span>
+          <span>Content Creation</span>
+          <span>WordPress</span>
+        </div>
+
+        <a href="#contact"
+           class="project-link"
+           data-en="Discuss a Project ↗"
+           data-id="Diskusikan Proyek ↗">
+          Discuss a Project ↗
+        </a>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact-section" id="contact">
+
+  <div class="contact-container">
+
+    <div>
+      <div class="section-label"
+           data-en="LET'S CONNECT"
+           data-id="MARI TERHUBUNG">
+        LET'S CONNECT
+      </div>
+
+      <h2 class="section-title"
+          data-en="Let's Work Together"
+          data-id="Mari Bekerja Sama">
+        Let's Work Together
+      </h2>
+
+      <p class="contact-text"
+         data-en="I'm open to professional opportunities, collaborations, and new experiences. Feel free to reach out through the contact details below."
+         data-id="Saya terbuka terhadap peluang profesional, kolaborasi, dan pengalaman baru. Silakan hubungi saya melalui informasi kontak berikut.">
+        I'm open to professional opportunities, collaborations, and new experiences. Feel free to reach out through the contact details below.
+      </p>
+    </div>
+
+    <div class="contact-links">
+
+      <a href="mailto:your.email@example.com"
+         class="contact-link">
+
+        <span class="contact-icon">✉</span>
+
+        <span>
+          <strong>Email</strong>
+          <small>your.email@example.com</small>
+        </span>
+
+      </a>
+
+      <a href="https://wa.me/6289643755152"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-link">
+
+        <span class="contact-icon">☏</span>
+
+        <span>
+          <strong>WhatsApp</strong>
+          <small>WhatsApp ↗</small>
+        </span>
+
+      </a>
+
+      <a href="https://www.linkedin.com/in/galih-permata/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-link">
+
+        <span class="contact-icon">in</span>
+
+        <span>
+          <strong>LinkedIn</strong>
+          <small>linkedin.com/in/galih-permata ↗</small>
+        </span>
+
+      </a>
+
+      <a href="CV-Galih-Permata-Kesuma-Ananda.pdf"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-link">
+
+        <span class="contact-icon">↓</span>
+
+        <span>
+          <strong data-en="Curriculum Vitae"
+                  data-id="Curriculum Vitae">
+            Curriculum Vitae
+          </strong>
+          <small data-en="View / Download CV ↗"
+                 data-id="Lihat / Unduh CV ↗">
+            View / Download CV ↗
+          </small>
+        </span>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <span>© 2026 <strong>Galih Permata Kesuma Ananda</strong></span>
+  <span data-en="Designed & developed with passion."
+        data-id="Dirancang dan dikembangkan dengan sepenuh hati.">
+    Designed & developed with passion.
+  </span>
+</footer>
+
+<script>
+const themeBtn = document.getElementById('themeBtn');
+const languageBtn = document.getElementById('languageBtn');
+
+let currentLanguage = localStorage.getItem('galih-language') || 'en';
+
+function updateThemeIcon(){
+  themeBtn.textContent =
+    document.body.classList.contains('dark') ? '☾' : '☀';
+}
+
+function updateLanguage(){
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll('[data-en]').forEach(element=>{
+    const translatedText = element.dataset[currentLanguage];
+
+    if(translatedText !== undefined){
+      element.textContent = translatedText;
     }
+  });
 
-    // DARK / LIGHT MODE
-    function updateTheme(theme) {
-      currentTheme = theme;
+  languageBtn.textContent =
+    currentLanguage === 'en' ? 'EN / ID' : 'ID / EN';
+}
 
-      body.setAttribute("data-theme", theme);
+themeBtn.addEventListener('click',()=>{
+  document.body.classList.toggle('dark');
 
-      themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+  const dark = document.body.classList.contains('dark');
 
-      localStorage.setItem("galih-theme", theme);
-    }
+  localStorage.setItem('galih-theme',dark?'dark':'light');
+  updateThemeIcon();
+});
 
-    // LANGUAGE BUTTON
-    languageToggle.addEventListener("click", () => {
-      updateLanguage(currentLanguage === "en" ? "id" : "en");
-    });
+if(localStorage.getItem('galih-theme')==='dark'){
+  document.body.classList.add('dark');
+}
 
-    // THEME BUTTON
-    themeToggle.addEventListener("click", () => {
-      updateTheme(currentTheme === "light" ? "dark" : "light");
-    });
+updateThemeIcon();
 
-    // CURRENT YEAR
-    document.getElementById("year").textContent = new Date().getFullYear();
+languageBtn.addEventListener('click',()=>{
+  currentLanguage = currentLanguage === 'en' ? 'id' : 'en';
+  localStorage.setItem('galih-language',currentLanguage);
+  updateLanguage();
+});
 
-    // INITIAL SETTINGS
-    updateLanguage(currentLanguage);
-    updateTheme(currentTheme);
-  </script>
+updateLanguage();
+</script>
 
 </body>
 </html>
