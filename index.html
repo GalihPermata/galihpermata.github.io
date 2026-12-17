@@ -86,7 +86,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
 .about-photo:hover::before{transform:rotate(0)}
 .about-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .about-photo-frame .photo-placeholder{animation:none;box-shadow:none;border-radius:0}
-.about-caption{position:absolute;left:-10px;bottom:34px;padding:10px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:700 .9rem var(--head);z-index:2}
+.about-caption{position:absolute;left:-10px;top:28px;padding:10px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:700 .9rem var(--head);z-index:2}
 .about-text p{margin-bottom:18px;color:var(--muted);max-width:62ch}
 .about-text p:first-child{font-size:1.15rem;color:var(--ink)}
 .about-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
@@ -178,19 +178,30 @@ body.dark .about-highlight{color:#0b1426}
 
 /* ABOUT title + GALLERY */
 .about-text .section-title{margin-bottom:26px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:150px;gap:18px;grid-auto-flow:dense}
-.gallery-item{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);cursor:zoom-in;background:linear-gradient(135deg,var(--blue),var(--amber));grid-row:span 2;transition:transform .4s,box-shadow .4s}
-.gallery-item:nth-child(3n+1){grid-row:span 3}
+.gallery-grid{columns:3 280px;column-gap:20px}
+.gallery-item{position:relative;display:block;overflow:hidden;break-inside:avoid;margin-bottom:20px;border-radius:22px;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;transition:transform .4s,box-shadow .4s}
 .gallery-item:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:var(--shadow)}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.gallery-item:hover img{transform:scale(1.1)}
-.gallery-item figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 16px;color:#fff;font:700 1rem var(--head);background:linear-gradient(transparent,rgba(8,14,30,.85));transform:translateY(100%);transition:.4s}
+.gallery-item img{display:block;width:100%;height:auto;transition:transform .7s}
+.gallery-item.tall img{height:520px;object-fit:contain}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 16px;color:#fff;font:700 1rem var(--head);background:linear-gradient(transparent,rgba(8,14,30,.88));transform:translateY(100%);transition:.4s}
 .gallery-item:hover figcaption,.gallery-item:focus-visible figcaption{transform:none}
-.gallery-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff;font-weight:600;font-size:.9rem}
+.gallery-empty{display:none;min-height:200px;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff;font-weight:600;font-size:.9rem;background:linear-gradient(135deg,var(--blue),var(--amber))}
 #lightbox{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:4vw;background:rgba(6,11,24,.92);cursor:zoom-out}
 #lightbox.open{display:flex;animation:rise .35s both}
 #lightbox img{max-width:100%;max-height:80vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #lightbox p{color:#fff;font:700 1.1rem var(--head)}
+#lightbox.scroll{justify-content:flex-start;overflow-y:auto}
+#lightbox.scroll img{max-height:none;width:min(440px,100%);flex:none}
+
+
+.about-photo{margin-bottom:46px}
+.about-photo-2{position:absolute;right:-18px;bottom:-40px;width:44%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:5px solid var(--surface);background:var(--bg);box-shadow:var(--shadow);transform:rotate(5deg);transition:.5s;z-index:3;animation:bob2 6s ease-in-out infinite}
+@keyframes bob2{50%{transform:rotate(5deg) translateY(10px)}}
+.about-photo:hover .about-photo-2{transform:rotate(0) scale(1.05);animation-play-state:paused}
+.about-photo-2 img{width:100%;height:100%;object-fit:cover}
+.about-photo-2 .photo-placeholder{animation:none;box-shadow:none;border-radius:0;font-size:.8rem;position:absolute;inset:0}
+@media(max-width:900px){.about-photo-2{right:-6px}}
 
 /* RESPONSIVE */
 @media(max-width:900px){
@@ -272,6 +283,9 @@ body.dark .about-highlight{color:#0b1426}
 <div class="about-photo-frame">
 <img src="Poto%20galih.JPG" alt="Galih at graduation day" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="photo-placeholder">Graduation photo<br>Poto galih.JPG</div>
+</div>
+<div class="about-photo-2">
+<img src="Poto%20galih%202.JPG" alt="Galih, second photo" loading="lazy" onerror="this.parentElement.style.display='none'">
 </div>
 <span class="about-caption" data-en="Graduation Day, Telkom University" data-id="Hari Wisuda, Telkom University">Graduation Day, Telkom University</span>
 </div>
@@ -600,36 +614,36 @@ body.dark .about-highlight{color:#0b1426}
 <p class="section-description" data-en="A collection of my design projects. Click an image to view it larger." data-id="Kumpulan proyek desain saya. Klik gambar untuk melihat lebih besar.">A collection of my design projects. Click an image to view it larger.</p>
 </div>
 <div class="gallery-grid">
-<!-- Tambah karya: salin satu blok <figure>, ganti nama file dan judulnya -->
+<!-- Tambah karya: salin satu blok <figure>, ganti nama file, ukuran, dan judulnya -->
 <figure class="gallery-item" tabindex="0">
-<img src="gallery-1.jpg" alt="Design work 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">gallery-1.jpg</div>
-<figcaption data-en="Design Work 1" data-id="Karya Desain 1">Design Work 1</figcaption>
+<img src="Praktikum%20hubla.png" alt="Praktikum Hubla" width="738" height="386" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">Praktikum hubla.png</div>
+<figcaption data-en="Praktikum Hubla" data-id="Praktikum Hubla">Praktikum Hubla</figcaption>
 </figure>
 <figure class="gallery-item" tabindex="0">
-<img src="gallery-2.jpg" alt="Design work 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">gallery-2.jpg</div>
-<figcaption data-en="Design Work 2" data-id="Karya Desain 2">Design Work 2</figcaption>
+<img src="Internship.png" alt="Internship" width="2000" height="1414" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">Internship.png</div>
+<figcaption data-en="Internship" data-id="Magang">Internship</figcaption>
+</figure>
+<figure class="gallery-item tall" tabindex="0">
+<img src="instagram%20content.png" alt="Instagram Content" width="175" height="1028" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">instagram content.png</div>
+<figcaption data-en="Instagram Content" data-id="Konten Instagram">Instagram Content</figcaption>
 </figure>
 <figure class="gallery-item" tabindex="0">
-<img src="gallery-3.jpg" alt="Design work 3" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">gallery-3.jpg</div>
-<figcaption data-en="Design Work 3" data-id="Karya Desain 3">Design Work 3</figcaption>
+<img src="image.png" alt="Design Work" width="343" height="454" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">image.png</div>
+<figcaption data-en="Design Work" data-id="Karya Desain">Design Work</figcaption>
 </figure>
 <figure class="gallery-item" tabindex="0">
-<img src="gallery-4.jpg" alt="Design work 4" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">gallery-4.jpg</div>
-<figcaption data-en="Design Work 4" data-id="Karya Desain 4">Design Work 4</figcaption>
+<img src="company%20profile.png" alt="Company Profile" width="2000" height="1414" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">company profile.png</div>
+<figcaption data-en="Company Profile" data-id="Profil Perusahaan">Company Profile</figcaption>
 </figure>
 <figure class="gallery-item" tabindex="0">
-<img src="gallery-5.jpg" alt="Design work 5" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">gallery-5.jpg</div>
-<figcaption data-en="Design Work 5" data-id="Karya Desain 5">Design Work 5</figcaption>
-</figure>
-<figure class="gallery-item" tabindex="0">
-<img src="gallery-6.jpg" alt="Design work 6" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">gallery-6.jpg</div>
-<figcaption data-en="Design Work 6" data-id="Karya Desain 6">Design Work 6</figcaption>
+<img src="Praktikum%20hubla%202.png" alt="Praktikum Hubla 2" width="1920" height="1080" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">Praktikum hubla 2.png</div>
+<figcaption data-en="Praktikum Hubla 2" data-id="Praktikum Hubla 2">Praktikum Hubla 2</figcaption>
 </figure>
 </div>
 </section>
@@ -760,7 +774,7 @@ document.querySelectorAll('.project-card').forEach(card=>{
 /* gallery lightbox */
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
 document.querySelectorAll('.gallery-item').forEach(f=>{
-  const open=()=>{const im=f.querySelector('img');if(im.style.display==='none')return;lbImg.src=im.src;lbCap.textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')};
+  const open=()=>{const im=f.querySelector('img');if(im.style.display==='none')return;lbImg.src=im.src;lbCap.textContent=f.querySelector('figcaption').textContent;lb.classList.toggle('scroll',f.classList.contains('tall'));lb.classList.add('open');lb.scrollTop=0};
   f.addEventListener('click',open);
   f.addEventListener('keydown',e=>{if(e.key==='Enter')open()});
 });
