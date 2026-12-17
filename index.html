@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,23 +5,225 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101a2b">
 <title>Galih / Portfolio</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5fb;--surface:#fff;--ink:#0e1a33;--muted:#55637f;--line:#d9e0ee;--blue:#2f5bff;--amber:#ff9f1c;--panel:#0e1a33;--shadow:0 18px 40px -22px rgba(14,26,51,.45);--head:'Bricolage Grotesque','Segoe UI',sans-serif;--body:'Figtree','Segoe UI',sans-serif}
+body.dark{--bg:#0b1426;--surface:#121f38;--ink:#eaf0ff;--muted:#9fb0d0;--line:#22335a;--blue:#7b97ff;--amber:#ffb84d;--panel:#16264a;--shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--amber));z-index:100}
+
+/* NAV */
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--head);font-weight:800;font-size:1.25rem}
+.brand span{color:var(--amber);margin:0 2px}
+.nav-menu{display:flex;gap:6px}
+.nav-menu a{padding:8px 14px;border-radius:99px;font-weight:500;font-size:.95rem;color:var(--muted);transition:.25s}
+.nav-menu a:hover{background:var(--surface);color:var(--ink)}
+.nav-actions{display:flex;gap:8px}
+.nav-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:99px;font:600 .85rem var(--body);cursor:pointer;transition:.25s}
+.nav-btn:hover{transform:translateY(-2px);border-color:var(--blue)}
+#menuBtn{display:none}
+
+/* HERO */
+.hero{position:relative;min-height:calc(100vh - 62px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding:60px 5vw 80px;overflow:hidden}
+#wave{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(canvas){position:relative;z-index:1}
+.hero-content{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;color:var(--muted);margin-bottom:22px}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:800}
+.hero h1 .hi{display:block;font-size:.4em;font-weight:500;color:var(--muted);margin-bottom:10px}
+.hero-role{margin:22px 0 14px;font:700 clamp(1.1rem,2vw,1.45rem) var(--head);color:var(--blue)}
+.hero-role::after{content:"";display:inline-block;width:3px;height:1.1em;margin-left:6px;vertical-align:-3px;background:var(--amber);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-description{max-width:60ch;color:var(--muted)}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.primary-btn,.secondary-btn{padding:14px 26px;border-radius:99px;font-weight:600;transition:.3s}
+.primary-btn{background:var(--blue);color:#fff;box-shadow:0 14px 28px -14px var(--blue)}
+.primary-btn:hover{transform:translateY(-3px) scale(1.03)}
+.secondary-btn{border:1.5px solid var(--ink)}
+.secondary-btn:hover{background:var(--ink);color:var(--bg)}
+.hero-visual{display:flex;flex-direction:column;align-items:center;gap:26px;animation:rise 1s .2s cubic-bezier(.2,.8,.2,1) both}
+.photo-frame{position:relative;width:min(340px,78vw);aspect-ratio:4/5}
+.photo-frame::before{content:"";position:absolute;inset:-22px;border:2px dashed var(--blue);border-radius:50%;opacity:.5;animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-frame img,.photo-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--surface);box-shadow:var(--shadow);animation:morph 10s ease-in-out infinite}
+.photo-placeholder{display:none;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:20px}
+@keyframes morph{0%,100%{border-radius:42% 58% 55% 45%/50% 42% 58% 50%}50%{border-radius:58% 42% 45% 55%/42% 58% 42% 58%}}
+.chip{position:absolute;padding:8px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:700 .9rem var(--head);animation:float 5s ease-in-out infinite;z-index:2}
+.chip.a{top:8%;left:-14%}
+.chip.b{bottom:12%;right:-12%;animation-delay:-2.5s;background:var(--amber);color:#1a1200;border-color:transparent}
+@keyframes float{50%{transform:translateY(-12px)}}
+.interest-panel{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow)}
+.interest-heading{display:flex;justify-content:space-between;font:700 1rem var(--head);margin-bottom:10px}
+.interest-decoration{color:var(--amber);display:inline-block;animation:spin 8s linear infinite}
+.interest-item{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--muted);font-size:.95rem}
+.interest-icon{color:var(--blue);font-size:1.1rem;width:22px;text-align:center}
+
+/* SECTIONS */
+.section{padding:100px 5vw}
+.section-heading{max-width:720px;margin-bottom:48px}
+.section-title{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800}
+.section-title::after{content:"";display:block;width:64px;height:5px;margin-top:14px;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--amber))}
+.section-description{margin-top:16px;color:var(--muted)}
+
+/* ABOUT */
+.about-section{background:var(--surface);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.about-photo{position:relative;max-width:380px;margin-inline:auto;padding:0 18px 18px 0}
+.about-photo::before{content:"";position:absolute;inset:22px 0 0 22px;border-radius:28px;background:linear-gradient(135deg,var(--blue),var(--amber));opacity:.9;transform:rotate(3deg);transition:.5s}
+.about-photo-frame{position:relative;aspect-ratio:2/3;border-radius:28px;overflow:hidden;background:var(--bg);transform:rotate(-2deg);transition:.5s;box-shadow:var(--shadow);animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-2deg) translateY(-10px)}}
+.about-photo:hover .about-photo-frame{transform:rotate(0);animation-play-state:paused}
+.about-photo:hover::before{transform:rotate(0)}
+.about-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.about-photo-frame .photo-placeholder{animation:none;box-shadow:none;border-radius:0}
+.about-caption{position:absolute;left:-10px;bottom:34px;padding:10px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font:700 .9rem var(--head);z-index:2}
+.about-text p{margin-bottom:18px;color:var(--muted);max-width:62ch}
+.about-text p:first-child{font-size:1.15rem;color:var(--ink)}
+.about-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+.info-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.35s}
+.info-card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:var(--shadow)}
+.info-card-icon{font-size:1.7rem;margin-bottom:10px;display:inline-block;transition:.35s}
+.info-card:hover .info-card-icon{transform:rotate(-12deg) scale(1.2)}
+.info-card h3{font-size:1.1rem;margin-bottom:6px}
+.info-card p{color:var(--muted);font-size:.95rem}
+.about-highlight{display:flex;flex-direction:column;justify-content:center;border-radius:20px;padding:24px;background:var(--blue);color:#fff}
+body.dark .about-highlight{color:#0b1426}
+.about-highlight strong{font:800 2.4rem var(--head)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.skill-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;transition:.4s}
+.skill-card::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .5s}
+.skill-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.skill-card:hover::after{width:100%}
+.skill-card-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.skill-icon{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--bg);color:var(--blue);font-size:1.4rem;transition:.5s}
+.skill-card:hover .skill-icon{transform:rotate(360deg);background:var(--blue);color:#fff}
+.skill-card h3{font-size:1.2rem}
+.skill-card>p{color:var(--muted);font-size:.97rem}
+.skill-tags,.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.skill-tags span,.project-tags span{padding:5px 13px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:.82rem;font-weight:500;transition:.25s}
+.skill-tags span:hover,.project-tags span:hover{background:var(--amber);border-color:var(--amber);color:#1a1200;transform:translateY(-2px)}
+.tools-area{margin:56px -5vw 0;overflow:hidden}
+.tools-title{padding:0 5vw;margin-bottom:18px;font-size:1.3rem}
+.tools-list{display:flex;gap:14px;width:max-content;animation:marquee 38s linear infinite}
+.tools-area:hover .tools-list{animation-play-state:paused}
+.tool-item{padding:12px 26px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font:700 1rem var(--head);white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* EXPERIENCE */
+.experience-section{background:var(--surface);border-block:1px solid var(--line)}
+.experience-list{position:relative;max-width:900px;padding-left:40px}
+.experience-list::before,.experience-list::after{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:3px}
+.experience-list::before{background:var(--line)}
+.experience-list::after{background:linear-gradient(var(--blue),var(--amber));transform-origin:top;transform:scaleY(var(--p,0))}
+.experience-item{position:relative;margin-bottom:26px;opacity:0;transform:translateX(-24px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.experience-item.in{opacity:1;transform:none}
+.experience-item::before{content:"";position:absolute;left:-40px;top:28px;width:19px;height:19px;border-radius:50%;background:var(--surface);border:4px solid var(--blue);transition:.4s}
+.experience-item.in::before{animation:ping 1.2s .3s both}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--amber)}100%{box-shadow:0 0 0 14px transparent}}
+.experience-card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:26px 28px;transition:.35s}
+.experience-card:hover{transform:translateX(8px);border-color:var(--blue);box-shadow:var(--shadow)}
+.experience-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+.experience-date{font-weight:600;color:var(--blue);font-size:.9rem}
+.experience-type{padding:3px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.experience-card h3{font-size:1.3rem}
+.experience-company{color:var(--muted);font-weight:500;margin-bottom:10px}
+.experience-card ul{padding-left:20px;color:var(--muted);font-size:.96rem}
+.experience-card li{margin-bottom:5px}
+.experience-card li::marker{color:var(--amber)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;perspective:1200px}
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .15s ease-out,box-shadow .3s;transform-style:preserve-3d;opacity:0;translate:0 30px}
+.project-card.in{opacity:1;translate:0 0;transition:opacity .7s,translate .7s,transform .15s ease-out,box-shadow .3s}
+.project-card:hover{box-shadow:var(--shadow)}
+.project-image{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--blue),var(--amber))}
+.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.project-card:hover .project-image img{transform:scale(1.08)}
+.project-content{padding:26px 28px 30px}
+.project-category{font-size:.88rem;font-weight:600;color:var(--blue);margin-bottom:6px}
+.project-content h3{font-size:1.3rem;margin-bottom:10px}
+.project-content p{color:var(--muted);font-size:.96rem}
+.project-link{display:inline-block;margin-top:20px;font-weight:600;border-bottom:2px solid var(--amber);transition:.25s}
+.project-link:hover{color:var(--blue);transform:translateX(5px)}
+
+/* CONTACT */
+.contact-section{padding-top:40px}
+.contact-container{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:60px;border-radius:36px;background:var(--panel);color:#f2f5fb}
+.contact-container::before,.contact-container::after{content:"";position:absolute;border-radius:50%;border:2px solid var(--amber);opacity:.35;animation:pulse 4s ease-out infinite}
+.contact-container::before{width:300px;height:300px;right:-90px;top:-90px}
+.contact-container::after{width:300px;height:300px;right:-90px;top:-90px;animation-delay:2s}
+@keyframes pulse{from{transform:scale(.5);opacity:.6}to{transform:scale(1.6);opacity:0}}
+.contact-container>*{position:relative;z-index:1}
+.contact-text{margin-top:18px;color:#b9c6e4}
+.contact-links{display:grid;gap:12px}
+.contact-link{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);transition:.3s}
+.contact-link:hover{background:rgba(255,255,255,.16);transform:translateX(8px)}
+.contact-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--amber);color:#1a1200;font-weight:800}
+.contact-link strong{display:block;font-family:var(--head)}
+.contact-link small{color:#b9c6e4;font-size:.85rem;word-break:break-all}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:28px 5vw;color:var(--muted);font-size:.9rem}
+
+
+/* ABOUT title + GALLERY */
+.about-text .section-title{margin-bottom:26px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:150px;gap:18px;grid-auto-flow:dense}
+.gallery-item{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);cursor:zoom-in;background:linear-gradient(135deg,var(--blue),var(--amber));grid-row:span 2;transition:transform .4s,box-shadow .4s}
+.gallery-item:nth-child(3n+1){grid-row:span 3}
+.gallery-item:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:var(--shadow)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 16px;color:#fff;font:700 1rem var(--head);background:linear-gradient(transparent,rgba(8,14,30,.85));transform:translateY(100%);transition:.4s}
+.gallery-item:hover figcaption,.gallery-item:focus-visible figcaption{transform:none}
+.gallery-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff;font-weight:600;font-size:.9rem}
+#lightbox{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:4vw;background:rgba(6,11,24,.92);cursor:zoom-out}
+#lightbox.open{display:flex;animation:rise .35s both}
+#lightbox img{max-width:100%;max-height:80vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lightbox p{color:#fff;font:700 1.1rem var(--head)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.hero,.about-grid,.contact-container{grid-template-columns:1fr}
+.hero{padding-top:40px}
+.skills-grid,.projects-grid{grid-template-columns:1fr}
+.contact-container{padding:34px 24px}
+.chip.a{left:-4%}.chip.b{right:-4%}
+#menuBtn{display:inline-block}
+.nav-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:12px 5vw 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-menu.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.experience-item,.project-card{opacity:1;translate:none;transform:none}}
+</style>
 </head>
 <body>
+<div id="progress"></div>
 
 <header class="navbar">
 <a href="#home" class="brand">Galih<span>/</span>Portfolio</a>
-<nav class="nav-menu">
+<nav class="nav-menu" id="navMenu">
   <a href="#home" data-en="Home" data-id="Home">Home</a>
   <a href="#about" data-en="About" data-id="Tentang">About</a>
   <a href="#skills" data-en="Skills" data-id="Keahlian">Skills</a>
   <a href="#experience" data-en="Experience" data-id="Pengalaman">Experience</a>
   <a href="#projects" data-en="Projects" data-id="Proyek">Projects</a>
+  <a href="#gallery" data-en="Gallery Work" data-id="Galeri Karya">Gallery Work</a>
   <a href="#contact" data-en="Contact" data-id="Kontak">Contact</a>
 </nav>
 <div class="nav-actions">
 <button class="nav-btn" id="languageBtn" aria-label="Change language">EN / ID</button>
 <button class="nav-btn" id="themeBtn" aria-label="Change theme">☀</button>
+<button class="nav-btn" id="menuBtn" aria-label="Menu">☰</button>
 </div>
 </header>
 
@@ -30,9 +231,10 @@
 
 <!-- HOME -->
 <section class="hero" id="home">
+<canvas id="wave" aria-hidden="true"></canvas>
 <div class="hero-content">
 <div class="eyebrow" data-en="Welcome to my portfolio" data-id="Selamat datang di portofolio saya">Welcome to my portfolio</div>
-<h1><span data-en="Hi, I'm" data-id="Halo, Saya">Hi, I'm</span><br>Galih Permata<br><span>Kesuma Ananda.</span></h1>
+<h1><span class="hi" data-en="Hi, I'm" data-id="Halo, Saya">Hi, I'm</span>Galih Permata<br>Kesuma Ananda.</h1>
 <div class="hero-role" data-en="I'm a Telecommunication Engineering Graduate" data-id="Saya Lulusan Teknik Telekomunikasi">I'm a Telecommunication Engineering Graduate</div>
 <p class="hero-description" data-en="Telecommunication Engineering graduate from Telkom University with a 3.82 GPA. Interested in telecommunications, network infrastructure, IoT, UI/UX design, and digital marketing. Experienced in developing an Android-based IoT project, designing user interfaces, and creating digital content. Passionate about technology, creative problem-solving, and developing impactful digital solutions." data-id="Lulusan Teknik Telekomunikasi dari Telkom University dengan IPK 3,82. Memiliki ketertarikan pada telekomunikasi, infrastruktur jaringan, IoT, desain UI/UX, dan digital marketing. Berpengalaman mengembangkan proyek IoT berbasis Android, merancang antarmuka pengguna, dan membuat konten digital. Antusias terhadap teknologi, pemecahan masalah kreatif, dan pengembangan solusi digital yang berdampak.">Telecommunication Engineering graduate from Telkom University with a 3.82 GPA. Interested in telecommunications, network infrastructure, IoT, UI/UX design, and digital marketing. Experienced in developing an Android-based IoT project, designing user interfaces, and creating digital content. Passionate about technology, creative problem-solving, and developing impactful digital solutions.</p>
 <div class="hero-buttons">
@@ -45,6 +247,8 @@
 <div class="photo-frame">
 <img src="Galih.jpg" alt="Galih Permata" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="photo-placeholder">Your professional photo<br>Galih.jpg</div>
+<span class="chip a" data-en="GPA 3.82" data-id="IPK 3,82">GPA 3.82</span>
+<span class="chip b">IEEE 2026</span>
 </div>
 
 <div class="interest-panel">
@@ -63,13 +267,17 @@
 
 <!-- ABOUT -->
 <section class="section about-section" id="about">
-<div class="section-heading">
-<h2 class="section-title" data-en="About Me" data-id="Tentang Saya">About Me</h2>
-<p class="section-description" data-en="A brief introduction to my background, academic journey, and professional interests." data-id="Sekilas mengenai latar belakang, perjalanan akademik, dan bidang profesional yang saya minati.">A brief introduction to my background, academic journey, and professional interests.</p>
+<div class="about-grid">
+<div class="about-photo">
+<div class="about-photo-frame">
+<img src="Poto%20galih.JPG" alt="Galih at graduation day" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="photo-placeholder">Graduation photo<br>Poto galih.JPG</div>
+</div>
+<span class="about-caption" data-en="Graduation Day, Telkom University" data-id="Hari Wisuda, Telkom University">Graduation Day, Telkom University</span>
 </div>
 
-<div class="about-grid">
 <div class="about-text">
+<h2 class="section-title" data-en="About Me" data-id="Tentang Saya">About Me</h2>
 <p data-en="I am a Telecommunication Engineering graduate from Telkom University with a GPA of 3.82. Throughout my academic journey, I developed an interest in technology, communication systems, and digital innovation." data-id="Saya merupakan lulusan S1 Teknik Telekomunikasi dari Telkom University dengan IPK 3,82. Selama menjalani perkuliahan, saya mengembangkan ketertarikan pada teknologi, sistem komunikasi, dan inovasi digital.">I am a Telecommunication Engineering graduate from Telkom University with a GPA of 3.82. Throughout my academic journey, I developed an interest in technology, communication systems, and digital innovation.</p>
 
 <p data-en="My experience includes laboratory assistance, telecommunications field activities, digital marketing, and creative content development. These experiences have helped me build technical, analytical, communication, and teamwork skills." data-id="Pengalaman saya mencakup kegiatan asisten laboratorium, aktivitas lapangan telekomunikasi, digital marketing, serta pengembangan konten kreatif. Berbagai pengalaman tersebut membantu saya mengembangkan kemampuan teknis, analitis, komunikasi, dan kerja sama tim.">My experience includes laboratory assistance, telecommunications field activities, digital marketing, and creative content development. These experiences have helped me build technical, analytical, communication, and teamwork skills.</p>
@@ -165,7 +373,6 @@
 </div>
 </div>
 
-<!-- UPDATED MARKETING SKILLS -->
 <div class="skill-card">
 <div class="skill-card-top">
 <div class="skill-icon">✦</div>
@@ -192,8 +399,8 @@
 </div>
 
 <div class="tools-area">
-<h3 class="tools-title" data-en="Tools & Technologies" data-id="Tools & Teknologi">Tools & Technologies</h3>
-<div class="tools-list">
+<h3 class="tools-title" style="padding-left:5vw" data-en="Tools & Technologies" data-id="Tools & Teknologi">Tools & Technologies</h3>
+<div class="tools-list" id="toolsList">
 <span class="tool-item">Android Studio</span>
 <span class="tool-item">Arduino IDE</span>
 <span class="tool-item">Figma</span>
@@ -217,7 +424,7 @@
 <p class="section-description" data-en="Professional, organizational, and academic experiences that have shaped my skills and perspective." data-id="Pengalaman profesional, organisasi, dan akademik yang membentuk kemampuan serta perspektif saya.">Professional, organizational, and academic experiences that have shaped my skills and perspective.</p>
 </div>
 
-<div class="experience-list">
+<div class="experience-list" id="expList">
 
 <div class="experience-item">
 <div class="experience-card">
@@ -386,6 +593,47 @@
 </div>
 </section>
 
+<!-- GALLERY -->
+<section class="section" id="gallery">
+<div class="section-heading">
+<h2 class="section-title" data-en="Gallery Work" data-id="Galeri Karya">Gallery Work</h2>
+<p class="section-description" data-en="A collection of my design projects. Click an image to view it larger." data-id="Kumpulan proyek desain saya. Klik gambar untuk melihat lebih besar.">A collection of my design projects. Click an image to view it larger.</p>
+</div>
+<div class="gallery-grid">
+<!-- Tambah karya: salin satu blok <figure>, ganti nama file dan judulnya -->
+<figure class="gallery-item" tabindex="0">
+<img src="gallery-1.jpg" alt="Design work 1" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">gallery-1.jpg</div>
+<figcaption data-en="Design Work 1" data-id="Karya Desain 1">Design Work 1</figcaption>
+</figure>
+<figure class="gallery-item" tabindex="0">
+<img src="gallery-2.jpg" alt="Design work 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">gallery-2.jpg</div>
+<figcaption data-en="Design Work 2" data-id="Karya Desain 2">Design Work 2</figcaption>
+</figure>
+<figure class="gallery-item" tabindex="0">
+<img src="gallery-3.jpg" alt="Design work 3" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">gallery-3.jpg</div>
+<figcaption data-en="Design Work 3" data-id="Karya Desain 3">Design Work 3</figcaption>
+</figure>
+<figure class="gallery-item" tabindex="0">
+<img src="gallery-4.jpg" alt="Design work 4" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">gallery-4.jpg</div>
+<figcaption data-en="Design Work 4" data-id="Karya Desain 4">Design Work 4</figcaption>
+</figure>
+<figure class="gallery-item" tabindex="0">
+<img src="gallery-5.jpg" alt="Design work 5" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">gallery-5.jpg</div>
+<figcaption data-en="Design Work 5" data-id="Karya Desain 5">Design Work 5</figcaption>
+</figure>
+<figure class="gallery-item" tabindex="0">
+<img src="gallery-6.jpg" alt="Design work 6" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">gallery-6.jpg</div>
+<figcaption data-en="Design Work 6" data-id="Karya Desain 6">Design Work 6</figcaption>
+</figure>
+</div>
+</section>
+
 <!-- CONTACT -->
 <section class="section contact-section" id="contact">
 <div class="contact-container">
@@ -425,49 +673,99 @@
 <span data-en="Designed & developed with passion." data-id="Dirancang dan dikembangkan dengan sepenuh hati.">Designed & developed with passion.</span>
 </footer>
 
+<div id="lightbox" role="dialog" aria-modal="true"><img alt=""><p></p></div>
+
 <script>
-const themeBtn = document.getElementById('themeBtn');
-const languageBtn = document.getElementById('languageBtn');
+const themeBtn=document.getElementById('themeBtn'),languageBtn=document.getElementById('languageBtn');
+let currentLanguage=localStorage.getItem('galih-language')||'en';
 
-let currentLanguage = localStorage.getItem('galih-language') || 'en';
-
-function updateThemeIcon() {
-  themeBtn.textContent = document.body.classList.contains('dark') ? '☾' : '☀';
+function updateThemeIcon(){themeBtn.textContent=document.body.classList.contains('dark')?'☾':'☀'}
+function updateLanguage(){
+  document.documentElement.lang=currentLanguage;
+  document.querySelectorAll('[data-en]').forEach(el=>{const t=el.dataset[currentLanguage];if(t!==undefined)el.textContent=t});
+  languageBtn.textContent=currentLanguage==='en'?'EN / ID':'ID / EN';
 }
-
-function updateLanguage() {
-  document.documentElement.lang = currentLanguage;
-
-  document.querySelectorAll('[data-en]').forEach(element => {
-    const translatedText = element.dataset[currentLanguage];
-
-    if (translatedText !== undefined) {
-      element.textContent = translatedText;
-    }
-  });
-
-  languageBtn.textContent = currentLanguage === 'en' ? 'EN / ID' : 'ID / EN';
-}
-
-themeBtn.addEventListener('click', () => {
-  const dark = document.body.classList.toggle('dark');
-  localStorage.setItem('galih-theme', dark ? 'dark' : 'light');
+themeBtn.addEventListener('click',()=>{
+  const dark=document.body.classList.toggle('dark');
+  localStorage.setItem('galih-theme',dark?'dark':'light');
   updateThemeIcon();
 });
-
-if (localStorage.getItem('galih-theme') === 'dark') {
-  document.body.classList.add('dark');
-}
-
+const savedTheme=localStorage.getItem('galih-theme');
+if(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.body.classList.add('dark');
 updateThemeIcon();
-
-languageBtn.addEventListener('click', () => {
-  currentLanguage = currentLanguage === 'en' ? 'id' : 'en';
-  localStorage.setItem('galih-language', currentLanguage);
+languageBtn.addEventListener('click',()=>{
+  currentLanguage=currentLanguage==='en'?'id':'en';
+  localStorage.setItem('galih-language',currentLanguage);
   updateLanguage();
 });
-
 updateLanguage();
+
+/* mobile menu */
+const navMenu=document.getElementById('navMenu');
+document.getElementById('menuBtn').addEventListener('click',()=>navMenu.classList.toggle('open'));
+navMenu.addEventListener('click',e=>{if(e.target.tagName==='A')navMenu.classList.remove('open')});
+
+/* tools marquee: duplicate once for a seamless loop */
+const tl=document.getElementById('toolsList');
+tl.innerHTML+=tl.innerHTML;
+
+/* signal waves in the hero */
+const cv=document.getElementById('wave'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,t=0;
+function resize(){const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height}
+const waves=[{c:'--blue',sp:.9,fr:.0045,amp:60,y:.62},{c:'--amber',sp:1.3,fr:.003,amp:42,y:.7},{c:'--blue',sp:.6,fr:.007,amp:24,y:.8}];
+function draw(){
+  cx.clearRect(0,0,W,H);
+  const st=getComputedStyle(document.body);
+  waves.forEach((w,i)=>{
+    const col=st.getPropertyValue(w.c).trim();
+    const fy=x=>H*w.y+Math.sin(x*w.fr+t*w.sp)*w.amp+Math.sin(x*w.fr*2.3+t)*w.amp*.3;
+    cx.beginPath();cx.strokeStyle=col;cx.globalAlpha=.35;cx.lineWidth=2;
+    for(let x=0;x<=W;x+=6){x?cx.lineTo(x,fy(x)):cx.moveTo(x,fy(x))}
+    cx.stroke();
+    const nx=(t*70*w.sp+i*340)%W;
+    cx.globalAlpha=.9;cx.fillStyle=col;cx.beginPath();cx.arc(nx,fy(nx),5,0,7);cx.fill();
+    cx.globalAlpha=.25;cx.beginPath();cx.arc(nx,fy(nx),5+(t*20+i*7)%16,0,7);cx.stroke();
+  });
+  cx.globalAlpha=1;
+  t+=.02;
+  if(!still)requestAnimationFrame(draw);
+}
+resize();draw();addEventListener('resize',()=>{resize();if(still)draw()});
+
+/* scroll progress + timeline line */
+const bar=document.getElementById('progress'),expList=document.getElementById('expList');
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+  const r=expList.getBoundingClientRect();
+  expList.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height)));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveal timeline items and project cards */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.experience-item,.project-card').forEach(el=>io.observe(el));
+
+/* 3D tilt on project cards (responds to the pointer) */
+document.querySelectorAll('.project-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform='rotateY('+x*8+'deg) rotateX('+-y*8+'deg) translateY(-6px)';
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* gallery lightbox */
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
+document.querySelectorAll('.gallery-item').forEach(f=>{
+  const open=()=>{const im=f.querySelector('img');if(im.style.display==='none')return;lbImg.src=im.src;lbCap.textContent=f.querySelector('figcaption').textContent;lb.classList.add('open')};
+  f.addEventListener('click',open);
+  f.addEventListener('keydown',e=>{if(e.key==='Enter')open()});
+});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 </script>
 
 </body>
