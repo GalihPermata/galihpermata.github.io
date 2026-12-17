@@ -178,19 +178,15 @@ body.dark .about-highlight{color:#0b1426}
 
 /* ABOUT title + GALLERY */
 .about-text .section-title{margin-bottom:26px}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((90vw - 36px)/4.5);gap:18px}
-.gallery-item{position:relative;display:block;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;transition:transform .4s,box-shadow .4s}
+.gallery-grid{display:flex;flex-direction:column;gap:18px}
+.gallery-row{display:flex;gap:18px;align-items:flex-start}
+.gallery-item{position:relative;display:block;overflow:hidden;flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;border-radius:22px;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;transition:transform .4s,box-shadow .4s}
 .gallery-item:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .gallery-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.gallery-item:hover img{transform:scale(1.06)}
-.gallery-item.tall{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 16%,var(--surface)),color-mix(in srgb,var(--amber) 16%,var(--surface)))}
-.gallery-item.tall img{object-fit:contain;padding:14px}
-.gallery-item.tall:hover img{transform:scale(1.03)}
+.gallery-item:hover img{transform:scale(1.05)}
 .gallery-item figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 16px;color:#fff;font:700 1rem var(--head);background:linear-gradient(transparent,rgba(8,14,30,.88));transform:translateY(100%);transition:.4s}
 .gallery-item:hover figcaption,.gallery-item:focus-visible figcaption{transform:none}
 .gallery-empty{display:none;height:100%;align-items:center;justify-content:center;text-align:center;padding:16px;color:#fff;font-weight:600;font-size:.9rem;background:linear-gradient(135deg,var(--blue),var(--amber))}
-.g-int{grid-area:1/1}.g-comp{grid-area:1/2}.g-market{grid-area:1/3}
-.g-image{grid-area:2/1/4/2}.g-hubla{grid-area:2/2}.g-design{grid-area:3/2}.g-insta{grid-area:2/3/4/4}
 #lightbox{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:4vw;background:rgba(6,11,24,.92);cursor:zoom-out}
 #lightbox.open{display:flex;animation:rise .35s both}
 #lightbox img{max-width:100%;max-height:80vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -220,15 +216,9 @@ body.dark .about-highlight{color:#0b1426}
 }
 @media(max-width:700px){
 }
-@media(max-width:900px){
-.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:calc((90vw - 18px)/3)}
-.gallery-grid .gallery-item{grid-area:auto}
-.gallery-grid .g-market{grid-column:span 2;grid-row:span 2}
-.gallery-grid .g-image,.gallery-grid .g-insta{grid-row:span 2}
-}
-@media(max-width:560px){
-.gallery-grid{grid-template-columns:1fr;grid-auto-rows:60vw}
-.gallery-grid .g-market{grid-column:auto;grid-row:auto}
+@media(max-width:700px){
+.gallery-row{flex-direction:column;align-items:stretch}
+.gallery-item{flex:none;width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.experience-item,.project-card{opacity:1;translate:none;transform:none}}
 </style>
@@ -301,7 +291,7 @@ body.dark .about-highlight{color:#0b1426}
 <div class="photo-placeholder">Graduation photo<br>Poto galih.JPG</div>
 </div>
 <div class="about-photo-2">
-<img src="Poto%20galih%202.jpg" alt="Galih, second photo" loading="lazy" onerror="this.parentElement.style.display='none'">
+<img src="Poto%20galih%202.jpg" data-alt="Poto%20galih2.jpg|Poto%20galih%202.JPG|Poto%20galih2.JPG" alt="Galih, second photo" loading="lazy" onerror="var a=(this.dataset.alt||'').split('|').filter(Boolean);if(a.length){this.dataset.alt=a.slice(1).join('|');this.src=a[0]}else{this.parentElement.style.display='none'}">
 </div>
 <span class="about-caption" data-en="Graduation Day, Telkom University" data-id="Hari Wisuda, Telkom University">Graduation Day, Telkom University</span>
 </div>
@@ -537,6 +527,21 @@ body.dark .about-highlight{color:#0b1426}
 <div class="experience-item">
 <div class="experience-card">
 <div class="experience-meta">
+<span class="experience-date" data-en="COMMITTEE EXPERIENCE" data-id="PENGALAMAN KEPANITIAAN">COMMITTEE EXPERIENCE</span>
+<span class="experience-type" data-en="Organizational Experience" data-id="Pengalaman Organisasi">Organizational Experience</span>
+</div>
+<h3 data-en="Committee Member – PKKMB (Liaison Officer)" data-id="Panitia PKKMB – Liaison Officer (LO)">Committee Member – PKKMB (Liaison Officer)</h3>
+<div class="experience-company">Telkom University</div>
+<ul>
+<li data-en="Served as a Liaison Officer (LO) on the PKKMB committee at the study program level." data-id="Menjadi panitia PKKMB tingkat program studi sebagai Liaison Officer (LO).">Served as a Liaison Officer (LO) on the PKKMB committee at the study program level.</li>
+<li data-en="Served as a Liaison Officer (LO) on the PKKMB committee at the university level." data-id="Menjadi panitia PKKMB tingkat universitas sebagai Liaison Officer (LO).">Served as a Liaison Officer (LO) on the PKKMB committee at the university level.</li>
+</ul>
+</div>
+</div>
+
+<div class="experience-item">
+<div class="experience-card">
+<div class="experience-meta">
 <span class="experience-date" data-en="ACADEMIC EXPERIENCE" data-id="PENGALAMAN AKADEMIK">ACADEMIC EXPERIENCE</span>
 <span class="experience-type" data-en="Teaching & Laboratory" data-id="Asisten Laboratorium & Praktikum">Teaching & Laboratory</span>
 </div>
@@ -630,42 +635,41 @@ body.dark .about-highlight{color:#0b1426}
 <p class="section-description" data-en="A collection of my design projects. Click an image to view it larger." data-id="Kumpulan proyek desain saya. Klik gambar untuk melihat lebih besar.">A collection of my design projects. Click an image to view it larger.</p>
 </div>
 <div class="gallery-grid">
-<!-- Tambah karya: salin satu blok <figure>, ganti nama file, ukuran, dan judulnya -->
-<figure class="gallery-item g-int" tabindex="0">
+<!-- Tambah karya: salin satu blok <figure>, ganti nama file, ukuran, judul, dan angka --r (lebar dibagi tinggi gambar) -->
+<div class="gallery-row">
+<figure class="gallery-item" style="--r:1.414" tabindex="0">
 <img src="Internship.png" alt="Internship" width="2000" height="1414" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="gallery-empty">Internship.png</div>
 <figcaption data-en="Internship" data-id="Magang">Internship</figcaption>
 </figure>
-<figure class="gallery-item g-comp" tabindex="0">
+<figure class="gallery-item" style="--r:1.414" tabindex="0">
 <img src="company%20profile.png" alt="Company Profile" width="2000" height="1414" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="gallery-empty">company profile.png</div>
 <figcaption data-en="Company Profile" data-id="Profil Perusahaan">Company Profile</figcaption>
 </figure>
-<figure class="gallery-item g-market" tabindex="0">
+<figure class="gallery-item" style="--r:1.414" tabindex="0">
 <img src="Marketing%20Activities.png" alt="Marketing Activities" width="2000" height="1414" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="gallery-empty">Marketing Activities.png</div>
 <figcaption data-en="Marketing Activities" data-id="Aktivitas Marketing">Marketing Activities</figcaption>
 </figure>
-<figure class="gallery-item g-image" tabindex="0">
-<img src="image.png" alt="Design Work" width="343" height="454" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">image.png</div>
-<figcaption data-en="Design Work" data-id="Karya Desain">Design Work</figcaption>
-</figure>
-<figure class="gallery-item g-insta tall" tabindex="0">
-<img src="instagram%20content.png" alt="Instagram Content" width="175" height="1028" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+</div>
+<div class="gallery-row">
+<figure class="gallery-item" style="--r:1.704" tabindex="0">
+<img src="instagram%20content.png" alt="Instagram Content" width="1752" height="1028" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="gallery-empty">instagram content.png</div>
 <figcaption data-en="Instagram Content" data-id="Konten Instagram">Instagram Content</figcaption>
 </figure>
-<figure class="gallery-item g-hubla" tabindex="0">
-<img src="Praktikum%20hubla.png" alt="Praktikum Hubla" width="738" height="386" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="gallery-empty">Praktikum hubla.png</div>
-<figcaption data-en="Praktikum Hubla" data-id="Praktikum Hubla">Praktikum Hubla</figcaption>
-</figure>
-<figure class="gallery-item g-design" tabindex="0">
+<figure class="gallery-item" style="--r:1.778" tabindex="0">
 <img src="desain%20aplikasi.jpg" alt="Application Design" width="1920" height="1080" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 <div class="gallery-empty">desain aplikasi.jpg</div>
 <figcaption data-en="Application Design" data-id="Desain Aplikasi">Application Design</figcaption>
 </figure>
+<figure class="gallery-item" style="--r:0.755" tabindex="0">
+<img src="image.png" alt="Design Work" width="343" height="454" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="gallery-empty">image.png</div>
+<figcaption data-en="Design Work" data-id="Karya Desain">Design Work</figcaption>
+</figure>
+</div>
 </div>
 </section>
 
